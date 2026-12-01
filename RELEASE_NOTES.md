@@ -11,3 +11,9 @@ Public author: **xxxxx119**. No institutional affiliation is asserted. The exist
 See `REPRODUCE.md` for the build and proof-rechecking commands, `PRIOR_ART.md` for the dated novelty search and its limits, and `provenance/` for source identity.
 
 Archival DOI: [10.5281/zenodo.24703522](https://doi.org/10.5281/zenodo.24703522).
+
+## Japanese documentation — 1 December 2026
+
+The GitHub `main` branch now includes a [complete Japanese translation of the paper](paper/franel_q_log_convexity_ja.md) and a [Japanese reproduction guide](REPRODUCE_JP.md), with navigation from both READMEs. The translation covers the full proof, coefficient tables, formalization, verification records, and references.
+
+This documentation update was added after `public-v1`. The `public-v1` tag, release assets, and Zenodo DOI continue to identify the original English archival package. The verified Lean sources, certificate data, and fixed dependencies are unchanged.

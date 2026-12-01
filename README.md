@@ -4,7 +4,11 @@
 
 **Archival DOI:** [10.5281/zenodo.24703522](https://doi.org/10.5281/zenodo.24703522)
 
-[日本語の概要](README_JP.md) · [Paper (PDF)](paper/franel_q_log_convexity.pdf) · [Paper (HTML)](paper/franel_q_log_convexity.html) · [LaTeX source](paper/franel_q_log_convexity.tex) · [Reproduction guide](REPRODUCE.md)
+[日本語README](README_JP.md) · **[日本語論文（全文）](paper/franel_q_log_convexity_ja.md)** · [日本語の再現手順](REPRODUCE_JP.md)
+
+[English paper (PDF)](paper/franel_q_log_convexity.pdf) · [English paper (HTML)](paper/franel_q_log_convexity.html) · [LaTeX source](paper/franel_q_log_convexity.tex) · [Reproduction guide](REPRODUCE.md)
+
+The full Japanese paper and reproduction guide were added to GitHub on 1 December 2026 after the `public-v1` release. The archival DOI above identifies the original release containing the English paper; the new translations are available in this repository.
 
 This project proves the first assertion of Zhi-Wei Sun's Conjecture 1.1(i) in [*A family of polynomials and related congruences and series*, arXiv:2505.02767v4](https://arxiv.org/html/2505.02767v4): the cubic Franel polynomial sequence beginning at index 8 is coefficientwise q-log-convex. It also proves strict positivity of every internal coefficient of the adjacent difference and sharpness of the threshold.
 

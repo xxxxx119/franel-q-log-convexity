@@ -1,6 +1,10 @@
 # Readable paper
 
+[日本語論文（全文）](franel_q_log_convexity_ja.md) · [日本語README](../README_JP.md) · [日本語の再現手順](../REPRODUCE_JP.md) · [English README](../README.md)
+
 The PDF is the typeset reference version (7 pages). The HTML is a standalone MathML rendering that does not load external scripts or fonts. The LaTeX source contains the full mathematical proof.
+
+The complete Japanese translation is available as [GitHub-readable Markdown](franel_q_log_convexity_ja.md). It was added to GitHub on 1 December 2026 after the `public-v1` release and translates the released English paper. The [archival DOI](https://doi.org/10.5281/zenodo.24703522) identifies the original release containing the English paper.
 
 ## Regenerate the PDF
 

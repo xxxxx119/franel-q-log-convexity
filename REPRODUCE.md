@@ -1,5 +1,7 @@
 # Reproducing the Franel formal proof
 
+[日本語の再現手順](REPRODUCE_JP.md) · [English README](README.md) · [日本語論文（全文）](paper/franel_q_log_convexity_ja.md)
+
 Run these commands from the directory containing `lakefile.toml`. The Lean proof is self-contained apart from the pinned Lean/mathlib dependencies. Python is not needed to build the formal proof.
 
 ## 1. Fixed environment
