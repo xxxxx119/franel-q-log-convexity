@@ -20,4 +20,4 @@ No third-party dependency trees, compiled caches, private account data, or local
 
 ## Version
 
-The publication version is `public-v1`, dated 1 December 2026. A release checksum list identifies the packaged files. A public repository commit and a DOI should be cited only after they have actually been created and verified; this source record does not invent either identifier.
+The publication version is `public-v1`, dated 1 December 2026. A release checksum list identifies the packaged files. The first public proof commit is `9668a29dba1b999757223cb3cc1d0be073fe5417` in [the source repository](https://github.com/xxxxx119/franel-q-log-convexity). The archival DOI assigned to this release is `10.5281/zenodo.24703522`. Subsequent publication metadata and Markdown presentation changes do not alter the verified formal project.

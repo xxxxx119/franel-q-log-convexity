@@ -2,6 +2,8 @@
 
 **xxxxx119 · public-v1 · 1 December 2026**
 
+**Archival DOI:** [10.5281/zenodo.24703522](https://doi.org/10.5281/zenodo.24703522)
+
 [日本語の概要](README_JP.md) · [Paper (PDF)](paper/franel_q_log_convexity.pdf) · [Paper (HTML)](paper/franel_q_log_convexity.html) · [LaTeX source](paper/franel_q_log_convexity.tex) · [Reproduction guide](REPRODUCE.md)
 
 This project proves the first assertion of Zhi-Wei Sun's Conjecture 1.1(i) in [*A family of polynomials and related congruences and series*, arXiv:2505.02767v4](https://arxiv.org/html/2505.02767v4): the cubic Franel polynomial sequence beginning at index 8 is coefficientwise q-log-convex. It also proves strict positivity of every internal coefficient of the adjacent difference and sharpness of the threshold.
@@ -17,7 +19,7 @@ F_n(q)=\sum_{k=0}^{n}\binom nk^3q^k,\qquad
 D_n(q)=F_{n-1}(q)F_{n+1}(q)-F_n(q)^2.
 $$
 
-For every natural number \(n\ge9\),
+For every natural number $n\ge9$,
 
 $$
 [q^d]D_n(q)>0\quad(1\le d<2n),\qquad
@@ -49,13 +51,13 @@ Here `Franel.c n d` is `(Franel.D n).coeff d : ℤ`, with the polynomial defined
 
 | Range or step | Argument | Lean source |
 |---|---|---|
-| \(1\le d\le14\), \(d\le n\) | Fourteen shifted polynomial identities with positive coefficients, retaining an arbitrary parameter \(n=\max(9,d)+t\) | [LowArithmetic](Franel/LowArithmetic.lean), [LowBridge](Franel/LowBridge.lean), [LowCertificates](Franel/LowCertificates.lean), [LowDegrees](Franel/LowDegrees.lean) |
-| \(15\le d\le n\) | A symmetric binomial kernel, two finite telescoping identities, and a positive even-power decomposition | [KernelDefs](Franel/KernelDefs.lean), [Kernel](Franel/Kernel.lean), [Certificates](Franel/Certificates.lean), [Bulk](Franel/Bulk.lean) |
-| \(n<d<2n\) | Coefficient symmetry with padded degree \(2n\) | [Symmetry](Franel/Symmetry.lean) |
-| Endpoints, higher degrees, and sharpness | Zero coefficients outside the internal range; exact calculation at \((n,d)=(8,2)\) | [Symmetry](Franel/Symmetry.lean) |
+| $1\le d\le14$, $d\le n$ | Fourteen shifted polynomial identities with positive coefficients, retaining an arbitrary parameter $n=\max(9,d)+t$ | [LowArithmetic](Franel/LowArithmetic.lean), [LowBridge](Franel/LowBridge.lean), [LowCertificates](Franel/LowCertificates.lean), [LowDegrees](Franel/LowDegrees.lean) |
+| $15\le d\le n$ | A symmetric binomial kernel, two finite telescoping identities, and a positive even-power decomposition | [KernelDefs](Franel/KernelDefs.lean), [Kernel](Franel/Kernel.lean), [Certificates](Franel/Certificates.lean), [Bulk](Franel/Bulk.lean) |
+| $n<d<2n$ | Coefficient symmetry with padded degree $2n$ | [Symmetry](Franel/Symmetry.lean) |
+| Endpoints, higher degrees, and sharpness | Zero coefficients outside the internal range; exact calculation at $(n,d)=(8,2)$ | [Symmetry](Franel/Symmetry.lean) |
 | Entire theorem | Combines every range | [Main](Franel/Main.lean), [Audit](Franel/Audit.lean) |
 
-The certificate identities themselves are proved inside Lean. Python and JSON are used to reproduce the data; a Lean build does not trust a Python result or load the JSON as an axiom. The low-degree argument covers all admissible \(n\), rather than a bounded list of numerical cases.
+The certificate identities themselves are proved inside Lean. Python and JSON are used to reproduce the data; a Lean build does not trust a Python result or load the JSON as an axiom. The low-degree argument covers all admissible $n$, rather than a bounded list of numerical cases.
 
 ## Reproduce the formal proof
 

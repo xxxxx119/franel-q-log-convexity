@@ -7,14 +7,14 @@
 This project proves the **first assertion of Conjecture 1.1(i)** in Zhi-Wei
 Sun's *A family of polynomials and related congruences and series*. For
 
-\[
+$$
 F_n(q)=\sum_{k=0}^{n}\binom{n}{k}^{3}q^k,
-\]
+$$
 
 the assertion is that every coefficient of
-\(F_{n-1}(q)F_{n+1}(q)-F_n(q)^2\) is nonnegative for every integer
-\(n\ge9\). This is precisely the statement that the sequence
-\((F_n(q))_{n\ge8}\) is coefficientwise \(q\)-log-convex.
+$F_{n-1}(q)F_{n+1}(q)-F_n(q)^2$ is nonnegative for every integer
+$n\ge9$. This is precisely the statement that the sequence
+$(F_n(q))_{n\ge8}$ is coefficientwise $q$-log-convex.
 
 The project does not claim to resolve the other assertions grouped under
 Conjecture 1.1.
@@ -35,13 +35,13 @@ Conjecture 1.1.
 
 - [QNcm7Qef8A/sun-double-binomial](https://github.com/QNcm7Qef8A/sun-double-binomial)
   addresses Conjecture 1.1(ii), involving
-  \(\sum_{i,j}\binom ni^m\binom nj^m\binom{i+j}{i}q^{i+j}\).
+  $\sum_{i,j}\binom ni^m\binom nj^m\binom{i+j}{i}q^{i+j}$.
   Its accompanying Franel argument concerns the scalar numbers
-  \(\sum_k\binom nk^r\), for \(r=3,4\), rather than coefficientwise
+  $\sum_k\binom nk^r$, for $r=3,4$, rather than coefficientwise
   positivity of the polynomials studied here.
 - [CoPEER's SunQLogConvex.lean](https://github.com/qqliu/CoPEER/blob/105523fdaf018b62eaf2883347724dfe79935611/mathematics/extensions/09_sun_qlogconvex/SunQLogConvex.lean)
   refutes the universal assertion about
-  \(\sum_k\binom{n+k}{k}^{m}q^k\). Its scope statement explicitly excludes
+  $\sum_k\binom{n+k}{k}^{m}q^k$. Its scope statement explicitly excludes
   the cubic Franel assertion.
 - [open-math-agents' proof associated with arXiv:2505.02767](https://github.com/lefttosolve2/open-math-agents/blob/6ced483a317bd1f65e519686ae9318569ff2d076/proofs/arxiv-2505.02767.lean)
   formalizes identities from **Theorem** 1.1 of the source paper, not

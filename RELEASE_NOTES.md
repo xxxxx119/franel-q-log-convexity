@@ -9,3 +9,5 @@ Both main theorems report only `[propext, Classical.choice, Quot.sound]`. Separa
 Public author: **xxxxx119**. No institutional affiliation is asserted. The existing rights policy is retained; this release does not add a license grant for the original materials. AI assistance is described in `AI_DISCLOSURE.md`.
 
 See `REPRODUCE.md` for the build and proof-rechecking commands, `PRIOR_ART.md` for the dated novelty search and its limits, and `provenance/` for source identity.
+
+Archival DOI: [10.5281/zenodo.24703522](https://doi.org/10.5281/zenodo.24703522).

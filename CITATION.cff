@@ -5,6 +5,9 @@ title: "Coefficient positivity for cubic Franel polynomials"
 authors:
   - name: "xxxxx119"
 version: public-v1
+doi: 10.5281/zenodo.24703522
+url: "https://doi.org/10.5281/zenodo.24703522"
+repository-code: "https://github.com/xxxxx119/franel-q-log-convexity"
 date-released: 2026-12-01
 abstract: >-
   A proof of the first assertion of Sun's Conjecture 1.1(i) for cubic
@@ -23,6 +26,8 @@ preferred-citation:
   title: "Coefficient positivity for cubic Franel polynomials: A finite certificate and a Lean formalization"
   authors:
     - name: "xxxxx119"
+  doi: 10.5281/zenodo.24703522
+  url: "https://doi.org/10.5281/zenodo.24703522"
   year: 2026
   month: 12
   version: public-v1
