@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the paper and specify the public-v1 version when using this proof or its certificates."
+type: software
+title: "Coefficient positivity for cubic Franel polynomials"
+authors:
+  - name: "xxxxx119"
+version: public-v1
+date-released: 2026-12-01
+abstract: >-
+  A proof of the first assertion of Sun's Conjecture 1.1(i) for cubic
+  Franel polynomials, including strict positivity of every internal
+  coefficient for all center indices n >= 9 and sharpness at n = 8.
+  The release contains the manuscript, exact finite certificates, and
+  a complete Lean 4.36.0 formalization with pinned mathlib dependencies.
+keywords:
+  - Franel polynomials
+  - q-log-convexity
+  - coefficient positivity
+  - Lean
+  - formal proof
+preferred-citation:
+  type: unpublished
+  title: "Coefficient positivity for cubic Franel polynomials: A finite certificate and a Lean formalization"
+  authors:
+    - name: "xxxxx119"
+  year: 2026
+  month: 12
+  version: public-v1
+  notes: "Preprint with a complete Lean formalization. See RIGHTS.md for the rights notice."

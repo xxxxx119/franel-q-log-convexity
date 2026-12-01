@@ -1,0 +1,137 @@
+{
+  "submitted_archive": {
+    "name": "FranelProof.zip",
+    "bytes": 66297,
+    "sha256": "134b2e1717840322a1fa2aa4a1d7f8a5e29a0b56e03801f1b1c00c4d2890400e"
+  },
+  "formal_project_files": [
+    {
+      "file": "Franel.lean",
+      "sha256": "ffc7687da66695f67565c1e9e661d11452514720d956e5b20bf3819f43351177",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "lean-toolchain",
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "lakefile.toml",
+      "sha256": "2d22912b8dc36f042207ae995d450a5136a6e3aaaedff0b0a59776482dcb675d",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "lake-manifest.json",
+      "sha256": "61db26c897a95845b6e3bd3f1a39d4eead736d52eaeadabf24e7eb7672d46ec6",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/Audit.lean",
+      "sha256": "d4d8d8084d11381afd2547eaba8e82e7a38396156f31c0b7bd4235edf6e7952a",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/Bulk.lean",
+      "sha256": "491ad036baa6d584788d9339edd00b3401ada5ef04ceba4bbf45a9ce5bf841d5",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/Certificates.lean",
+      "sha256": "749da88a2e0d22a40db3c086e15ddc547894ab77753e7a28a15e2dd724b37132",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/Definitions.lean",
+      "sha256": "5dcbcd40545b704b6f95c94d571d84d28af7fffc0144245726a4de62c1f5409a",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/Kernel.lean",
+      "sha256": "aca21a79f68a1a0f5baecfec0b34edf8df8c440f8de97e6d49d13dd47803ccfc",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/KernelDefs.lean",
+      "sha256": "c4caf0f7ef8ff927f009f455ac5b4bf656aacf60d1d9b238685f675d7779f394",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/LowArithmetic.lean",
+      "sha256": "bbe62756fc9dd640593bb11ecab338d0fe328646541ced9e8bfa4f70aab5555a",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/LowBridge.lean",
+      "sha256": "142f8e18076d8ac65df3ec9d9e07f821ee0325ae39a335e6765c1eb6962058c7",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/LowCertificates.lean",
+      "sha256": "71538cc23a7389fdbbd94465f4cd4dd23d812969d0cc9601ea9736fc8ab552bd",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/LowDegrees.lean",
+      "sha256": "b5986f1b5b317e3c2593db533171ef7d46e02522f510c7846ff8e4aed4737011",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/Main.lean",
+      "sha256": "c5976f15920a015962b4de0d069f6252976ada9ca38ea415f5434e107513c1ee",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "Franel/Symmetry.lean",
+      "sha256": "9c953ae5fa1811eaa9fe39376368b548a085b8d3e05387a5143f3e8d18027aeb",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "scripts/generate_bulk.py",
+      "sha256": "438a298eb68c710e30e076f45166141488a0238d180ba56d4787e90642c9ffea",
+      "unchanged_from_verified_submission": true
+    },
+    {
+      "file": "scripts/generate_low.py",
+      "sha256": "50fbd53ccd92da2a226e870843dcbfba29e5a433ddd762ffe52fd4ba6baa1aca",
+      "unchanged_from_verified_submission": true
+    }
+  ],
+  "linux_log_normalization": [
+    {
+      "file": "verification/linux/execution_results.json",
+      "original_sha256": "3ab756164f299a69b00cdf978587a55f1921a3ae42f868962f58b8d410d1b7b3",
+      "published_sha256": "c2f7592b882e13a0aa4779a775d3a687765bc7e91bc50cdea4b9343532528965",
+      "path_normalized": true
+    },
+    {
+      "file": "verification/linux/linux-audit.txt",
+      "original_sha256": "a98694fcead210fc22f6fe0bdea48004e4e22f807a1f1b424d2b94bada5bdfd1",
+      "published_sha256": "2446bed360e81309ac8c0ccea7d06039247862b5bd8c63202dee33bf779eac02",
+      "path_normalized": true
+    },
+    {
+      "file": "verification/linux/linux-build.txt",
+      "original_sha256": "09b651bb14452691d1cb398846344b565e34dd1e6e62cecc2b598efdedb29304",
+      "published_sha256": "c4198878abf416f8bde4cdcad3952a3c9cea2666a78275ee351befc0cce591e7",
+      "path_normalized": true
+    },
+    {
+      "file": "verification/linux/linux-export-check.txt",
+      "original_sha256": "fbd01c3cca47d94b689cca217a065eed27a37961cc34264c1c4b54d422e36950",
+      "published_sha256": "bb03aa1430f9736a7971cb35e0db6d334a483a65259faab31bdb8d46a1269eb8",
+      "path_normalized": true
+    },
+    {
+      "file": "verification/linux/linux-export.txt",
+      "original_sha256": "2015bae49bfde4e9031c285e0912fc0b2215dc3a714fb3daa14f6386b9bb66a6",
+      "published_sha256": "ed4d490545c929adb45b8a418dde034add3c1bc90fdf1422b029d1df0cc8ea8b",
+      "path_normalized": true
+    },
+    {
+      "file": "verification/linux/linux-versions.txt",
+      "original_sha256": "06b254dc98582d66e7da9eab05bce69563afdd2614566566f4407251146569ad",
+      "published_sha256": "06b254dc98582d66e7da9eab05bce69563afdd2614566566f4407251146569ad",
+      "path_normalized": false
+    }
+  ]
+}

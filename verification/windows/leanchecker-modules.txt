@@ -1,0 +1,36 @@
+lake env leanchecker -v Franel.Audit
+replaying Franel.Audit
+exit 0
+lake env leanchecker -v Franel.Bulk
+replaying Franel.Bulk
+exit 0
+lake env leanchecker -v Franel.Certificates
+replaying Franel.Certificates
+exit 0
+lake env leanchecker -v Franel.Definitions
+replaying Franel.Definitions
+exit 0
+lake env leanchecker -v Franel.Kernel
+replaying Franel.Kernel
+exit 0
+lake env leanchecker -v Franel.KernelDefs
+replaying Franel.KernelDefs
+exit 0
+lake env leanchecker -v Franel.LowArithmetic
+replaying Franel.LowArithmetic
+exit 0
+lake env leanchecker -v Franel.LowBridge
+replaying Franel.LowBridge
+exit 0
+lake env leanchecker -v Franel.LowCertificates
+replaying Franel.LowCertificates
+exit 0
+lake env leanchecker -v Franel.LowDegrees
+replaying Franel.LowDegrees
+exit 0
+lake env leanchecker -v Franel.Main
+replaying Franel.Main
+exit 0
+lake env leanchecker -v Franel.Symmetry
+replaying Franel.Symmetry
+exit 0

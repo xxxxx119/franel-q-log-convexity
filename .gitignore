@@ -1,0 +1,29 @@
+# Lean and dependency build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+
+# Regenerable proof export
+*.ndjson
+
+# Python environment and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LaTeX intermediate files; keep the public PDF and source
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

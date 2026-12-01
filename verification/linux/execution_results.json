@@ -1,0 +1,55 @@
+[
+  {
+    "stage": "linux-build",
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 33.462
+  },
+  {
+    "stage": "linux-audit",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "Franel/Audit.lean"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.633
+  },
+  {
+    "stage": "linux-export",
+    "command": [
+      "lake",
+      "env",
+      "leanexport",
+      "Franel.Audit",
+      "--",
+      "Franel.franel_q_log_convex",
+      "Franel.franel_coeff_pos",
+      "Franel.c_top",
+      "Franel.c_zero",
+      "Franel.c_above",
+      "Franel.c_symmetric",
+      "Franel.c_eight_two"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 7.13,
+    "output_bytes": 99046861,
+    "output_sha256": "ebcaef541907bf1db35df61eb2a03ee55733e759ea71c6ff98397066e1e70d71"
+  },
+  {
+    "stage": "linux-export-check",
+    "command": [
+      "lake",
+      "env",
+      "leanchecker",
+      "--from-export",
+      "franel-theorems.ndjson"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 32.028
+  }
+]

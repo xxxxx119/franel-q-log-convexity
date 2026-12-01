@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="xxxxx119">
+  <title>Coefficient positivity for cubic Franel polynomials | xxxxx119</title>
+  <style>
+:root { color-scheme: light; }
+html { background: #f5f5f2; color: #17232b; scroll-behavior: smooth; }
+body { box-sizing: border-box; max-width: 1060px; margin: 32px auto;
+  padding: 58px 64px 64px; background: #fff; line-height: 1.6;
+  font-family: Georgia, "Times New Roman", serif; font-size: 17px;
+  box-shadow: 0 2px 18px #17232b0d; overflow-wrap: break-word; }
+header { text-align: center; margin-bottom: 2.8em; }
+h1 { font-size: 2.05rem; font-weight: normal; line-height: 1.2;
+  margin: 0 0 .35em; letter-spacing: -.025em; }
+.subtitle { font-size: 1.22rem; margin: .3em 0 1.4em; }
+.author, .date { margin: .4em 0; }
+.date { color: #4a5962; font-size: .95rem; }
+.abstract { text-align: left; margin: 2.4em 0 0; padding: 1.1em 1.4em;
+  background: #f5f7f8; border-left: 3px solid #597784; font-size: .96em; }
+.abstract-title { font-weight: bold; margin-bottom: .5em; }
+.abstract p { margin: 0; }
+h2 { font-size: 1.45rem; margin: 2.1em 0 .8em; line-height: 1.3;
+  border-bottom: 1px solid #dbe1e4; padding-bottom: .35em; }
+h3 { font-size: 1.13rem; margin: 1.6em 0 .7em; }
+p { margin: .8em 0; }
+a { color: #225c78; text-decoration-thickness: .06em;
+  text-underline-offset: .15em; }
+a:hover { color: #0a3143; }
+code, pre { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+code { font-size: .85em; overflow-wrap: anywhere; }
+pre { padding: .9em 1.2em; background: #f3f5f6; border: 1px solid #e2e7e9;
+  font-size: .87em; overflow-x: auto; }
+pre code { font-size: inherit; }
+.theorem { margin: 1.4em 0; padding: .6em 1.25em;
+  border: 1px solid #a3b7c0; background: #f8fbfc; }
+.theorem em { font-style: normal; }
+.math-display { display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: .8em; overflow-x: auto; margin: 1em 0;
+  padding: .2em 0; break-inside: avoid; }
+.math-display math { min-width: max-content; margin: 0 auto; }
+.math-display.aligned, .math-display.unnumbered { display: block; }
+.equation-number { white-space: nowrap; font-variant-numeric: tabular-nums;
+  align-self: center; font-size: .9em; padding-left: .4em; }
+mtd.equation-number { padding-left: 2em; }
+math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
+math[display="inline"] { font-size: 1em; }
+[id] { scroll-margin-top: 1.25em; }
+table { border-collapse: collapse; margin: 1.5em auto; font-size: .92em;
+  max-width: 100%; line-height: 1.45; }
+th, td { padding: .3em .65em; vertical-align: top; }
+thead { border-top: 1.5px solid #42545e; border-bottom: 1px solid #9cabb3; }
+tbody { border-bottom: 1.5px solid #42545e; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+.table-wrap { display: block; max-width: 100%; overflow-x: auto; }
+.thebibliography p { padding-left: 1.8em; text-indent: -1.8em; font-size: .95em; }
+@media (max-width: 760px) {
+  html { background: #fff; }
+  body { margin: 0; padding: 30px 20px 45px; box-shadow: none; font-size: 16px; }
+  h1 { font-size: 1.8rem; }
+  .subtitle { font-size: 1.1rem; }
+  .abstract { padding: 1em; }
+  .theorem { padding: .5em .8em; }
+  .math-display { font-size: .94em; }
+  table { font-size: .86em; }
+}
+@media print {
+  html { background: #fff; }
+  body { max-width: none; margin: 0; padding: 0; box-shadow: none; font-size: 10pt; }
+  h2, h3 { break-after: avoid; }
+  p { orphans: 3; widows: 3; }
+  a { color: inherit; text-decoration: none; }
+  .abstract, .theorem { background: #fff; }
+}
+</style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Coefficient positivity for cubic Franel polynomials</h1>
+<p class="subtitle">A finite certificate and a Lean formalization</p><p class="author">xxxxx119</p>
+<p class="date">1 December 2026<br>
+Version public-v1</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msup><mi>q</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">F_n(q)=\sum_{k=0}^n\binom nk^3q^k</annotation></semantics></math>,
+we give an exact algebraic certificate that every internal coefficient
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mi>F</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msubsup><mi>F</mi><mi>n</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">F_{n-1}F_{n+1}-F_n^2</annotation></semantics></math>
+is positive when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n\ge9</annotation></semantics></math>.
+Reciprocity reduces the problem to degrees
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1\le d\le n</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">15\le d\le n</annotation></semantics></math>,
+a cubic finite telescoper changes the symmetric coefficient kernel into
+a polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>4</mn></msub><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msub><mi>Q</mi><mn>6</mn></msub><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msub><mi>Q</mi><mn>8</mn></msub><msup><mi>x</mi><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">Q_4x^4+Q_6x^6+Q_8x^8</annotation></semantics></math>
+with positive coefficients. The remaining fourteen degrees are certified
+by positive coefficients of explicitly defined shifted integer
+polynomials. All certificate data are finite and exactly reproducible;
+no extrapolation from finitely many values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is used. The threshold is sharp because the
+degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+coefficient at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">n=8</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>84</mn></mrow><annotation encoding="application/x-tex">-84</annotation></semantics></math>.
+This proves the first assertion of Sun’s Conjecture 1.1(i) concerning
+cubic Franel polynomials. The coefficientwise nonnegativity theorem,
+strict positivity of every internal coefficient, the zero coefficients
+at and beyond the boundary, and the counterexample at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">n=8</annotation></semantics></math>
+have been formalized in Lean 4.36.0 with mathlib. The development has
+been built and its exported proofs rechecked on both Windows and
+Linux.</p>
+</div>
+</header>
+<h2 id="statement-and-scope">1  Statement and scope</h2>
+<p>Define
+<span class="math-display" id="eq:definition"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="-0.167em"></mspace><mn>3</mn></mrow></msup><msup><mi>q</mi><mi>k</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>F</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>F</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>F</mi><mi>n</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>q</mi><mi>d</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><msub><mi>D</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:definition}
+F_n(q)=\sum_{k=0}^{n}\binom nk^{\!3}q^k,\qquad
+D_n(q)=F_{n-1}(q)F_{n+1}(q)-F_n(q)^2,
+\qquad c_{n,d}=[q^d]D_n(q).</annotation></semantics></math><span class="equation-number">(1)</span></span> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>n</mi></msub><annotation encoding="application/x-tex">F_n</annotation></semantics></math>
+is defined for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n\ge0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>n</mi></msub><annotation encoding="application/x-tex">D_n</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><annotation encoding="application/x-tex">c_{n,d}</annotation></semantics></math>
+for nonnegative integer degrees
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.
+We use the convention
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\binom nk=0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k&gt;n</annotation></semantics></math>.
+A polynomial sequence is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-log-convex
+when each adjacent difference has nonnegative coefficients. Sun’s
+Conjecture 1.1(i)<span class="citation" data-cites="Sun"><a href="#ref-Sun">[1]</a></span>, first
+proposed in a comment on MathOverflow<span class="citation" data-cites="MO"><a href="#ref-MO">[2]</a></span>, asserts in its first statement that the
+sequence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>n</mi><mo>≥</mo><mn>8</mn></mrow></msub><annotation encoding="application/x-tex">(F_n)_{n\ge8}</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-log-convex.
+Equivalently,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>n</mi></msub><annotation encoding="application/x-tex">D_n</annotation></semantics></math>
+has nonnegative coefficients for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n\ge9</annotation></semantics></math>.
+The theorem below proves this statement and determines the strictness of
+every coefficient. The other assertions grouped under Conjecture 1.1 are
+outside the scope of this paper.</p>
+<div id="thm:main" class="theorem">
+<p><strong>Theorem 1</strong>. <em>For every integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n\ge9</annotation></semantics></math>,
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>=</mo><mn>0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> or </mtext><mspace width="0.333em"></mspace></mrow><mi>d</mi><mo>≥</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>&gt;</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">c_{n,d}=0\quad(d=0\text{ or }d\ge2n),
+\qquad c_{n,d}&gt;0\quad(1\le d\le2n-1).</annotation></semantics></math></span>
+Consequently,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>n</mi></msub><annotation encoding="application/x-tex">D_n</annotation></semantics></math>
+has actual degree
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2n-1</annotation></semantics></math>
+and has nonnegative integer coefficients. The threshold
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n\ge9</annotation></semantics></math>
+is sharp.</em></p>
+</div>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>n</mi></msup><msub><mi>F</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>F</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q^nF_n(q^{-1})=F_n(q)</annotation></semantics></math>,
+one has the padded reciprocity identity
+<span class="math-display" id="eq:reciprocity"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mrow><mn>2</mn><mi>n</mi></mrow></msup><msub><mi>D</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>D</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mn>2</mn><mi>n</mi><mo>−</mo><mi>d</mi></mrow></msub><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:reciprocity}
+q^{2n}D_n(q^{-1})=D_n(q),\qquad
+c_{n,d}=c_{n,2n-d}\quad(0\le d\le2n).</annotation></semantics></math><span class="equation-number">(2)</span></span>
+The constant and
+degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>
+coefficients both vanish, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>deg</mo><msub><mi>D</mi><mi>n</mi></msub><mo>≤</mo><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">\deg D_n\le2n</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_{n,d}=0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">d&gt;2n</annotation></semantics></math>.
+It therefore suffices to prove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_{n,d}&gt;0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1\le d\le n</annotation></semantics></math>.
+The exponent
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>
+in <a href="#eq:reciprocity" data-reference-type="eqref" data-reference="eq:reciprocity">(2)</a> is a specified
+padding degree; it is not the actual degree of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>n</mi></msub><annotation encoding="application/x-tex">D_n</annotation></semantics></math>.</p>
+<h2 id="the-symmetric-coefficient-kernel">2  The symmetric coefficient
+kernel</h2>
+<p>Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1\le d\le n</annotation></semantics></math>
+and write
+<span class="math-display" id="eq:weights"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mfrac><mi>d</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>v</mi><mo>=</mo><mi>N</mi><mo>−</mo><mi>r</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mo>−</mo><mi>r</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>z</mi><mi>k</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="-0.167em"></mspace><mn>3</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="-0.167em"></mspace><mn>3</mn></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>C</mi><mo>=</mo><msup><mi>n</mi><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>6</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:weights}
+N=n+1,\quad r=\frac d2,\quad v=N-r,\quad
+x_k=k-r,\quad
+z_k=\binom Nk^{\!3}\binom N{d-k}^{\!3},\quad
+C=n^3(n+1)^6.</annotation></semantics></math><span class="equation-number">(3)</span></span> All
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>k</mi></msub><annotation encoding="application/x-tex">z_k</annotation></semantics></math>
+are positive for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">0\le k\le d</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>k</mi></msub><mo>=</mo><msub><mi>z</mi><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">z_k=z_{d-k}</annotation></semantics></math>.
+The elementary adjacent-row identities
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>k</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\binom{n-1}{k}=\binom{n+1}{k}
+\frac{(n+1-k)(n-k)}{n(n+1)},\qquad
+\binom nk=\binom{n+1}{k}\frac{n+1-k}{n+1}</annotation></semantics></math></span>
+remain valid at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k=n</annotation></semantics></math>,
+where the first expression is zero. Applying these identities to the
+coefficient convolution, then symmetrizing under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>↔</mo><mi>d</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">k\leftrightarrow d-k</annotation></semantics></math>,
+gives
+<span class="math-display" id="eq:coefficient-kernel"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>C</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><msub><mi>z</mi><mi>k</mi></msub><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\label{eq:coefficient-kernel}
+c_{n,d}=\frac1C\sum_{k=0}^d z_kP(x_k),</annotation></semantics></math><span class="equation-number">(4)</span></span>
+where
+<span class="math-display aligned"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd class="equation-number" columnalign="right"><mtext>(5)</mtext></mtd></mtr><mtr id="eq:P"><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>−</mi><msup><mi>n</mi><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mi>.</mi></mtd><mtd class="equation-number" columnalign="right"><mtext>(6)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+P(x)={}&amp;\frac{(n+1)^3}{2}
+\left((v-x)^3(v-x-1)^3+(v+x)^3(v+x-1)^3\right)\\
+&amp;-n^3(v^2-x^2)^3.\label{eq:P}
+\end{aligned}</annotation></semantics></math></span> Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is an even polynomial of degree at most six. Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d\le n</annotation></semantics></math>,
+this representation includes every relevant convolution term, with no
+omitted tail or unaccounted truncation boundary.</p>
+<h2 id="a-finite-telescoper">3  A finite telescoper</h2>
+<p>For the variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>k</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">x=k-r</annotation></semantics></math>,
+put
+<span class="math-display" id="eq:AB"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\label{eq:AB}
+A(x)=(v-x)^3(r-x)^3,\qquad
+B(x)=(r+x)^3(v+x)^3,</annotation></semantics></math><span class="equation-number">(7)</span></span> and for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=1,3</annotation></semantics></math>
+define
+<span class="math-display" id="eq:T"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup><mo>−</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:T}
+T_j(x)=A(x)(x+\tfrac12)^j-B(x)(x-\tfrac12)^j.</annotation></semantics></math><span class="equation-number">(8)</span></span>
+In terms of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+these factors are
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>k</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mi>k</mi></msub><mo>=</mo><msup><mi>k</mi><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo>+</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">A_k=(n+1-k)^3(d-k)^3,\qquad
+B_k=k^3(n+1-d+k)^3.</annotation></semantics></math></span> The binomial ratio
+supplies the balance identity
+<span class="math-display" id="eq:balance"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>k</mi></msub><msub><mi>A</mi><mi>k</mi></msub><mo>=</mo><msub><mi>z</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>B</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:balance}
+z_kA_k=z_{k+1}B_{k+1}\qquad(0\le k&lt;d).</annotation></semantics></math><span class="equation-number">(9)</span></span>
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub><mo>=</mo><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_d=B_0=0</annotation></semantics></math>,
+shifting the summation index proves
+<span class="math-display" id="eq:zero-flux"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><msub><mi>z</mi><mi>k</mi></msub><msub><mi>T</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:zero-flux}
+\sum_{k=0}^d z_kT_j(x_k)=0\qquad(j=1,3).</annotation></semantics></math><span class="equation-number">(10)</span></span>
+These are identities on the full finite interval, including
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d=n</annotation></semantics></math>.</p>
+<p>Define the following explicit polynomials:
+<span class="math-display aligned"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr id="eq:lambda"><mtd columnalign="right" style="text-align: right"><mi>λ</mi><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo>,</mo></mtd><mtd class="equation-number" columnalign="right"><mtext>(11)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>𝔣</mi><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mn>3</mn><msup><mi>d</mi><mn>2</mn></msup><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><msup><mi>d</mi><mn>2</mn></msup><mi>n</mi><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mi>d</mi><msup><mi>n</mi><mn>3</mn></msup><mo>−</mo><mn>18</mn><mi>d</mi><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>d</mi><mi>n</mi></mtd><mtd class="equation-number" columnalign="right"><mtext>(12)</mtext></mtd></mtr><mtr id="eq:f"><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>+</mi><mn>12</mn><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>24</mn><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>12</mn><msup><mi>n</mi><mn>2</mn></msup><mo>,</mo></mtd><mtd class="equation-number" columnalign="right"><mtext>(13)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>𝔤</mi><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mn>3</mn><msup><mi>d</mi><mn>3</mn></msup><mi>n</mi><mo>+</mo><mn>2</mn><msup><mi>d</mi><mn>3</mn></msup><mo>−</mo><mn>8</mn><msup><mi>d</mi><mn>2</mn></msup><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><msup><mi>d</mi><mn>2</mn></msup><mi>n</mi></mtd><mtd class="equation-number" columnalign="right"><mtext>(14)</mtext></mtd></mtr><mtr id="eq:g"><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>−</mi><mn>2</mn><mi>d</mi><msup><mi>n</mi><mn>3</mn></msup><mo>−</mo><mn>6</mn><mi>d</mi><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>d</mi><mi>n</mi><mo>+</mo><mn>12</mn><msup><mi>n</mi><mn>4</mn></msup><mo>+</mo><mn>24</mn><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>12</mn><msup><mi>n</mi><mn>2</mn></msup><mi>.</mi></mtd><mtd class="equation-number" columnalign="right"><mtext>(15)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\lambda={}&amp;2(n+1)(d-2)-d^2,\label{eq:lambda}\\
+\mathfrak f={}&amp;3d^2n^2+3d^2n+d^2-12dn^3-18dn^2-6dn\\
+&amp;+12n^4+24n^3+12n^2,\label{eq:f}\\
+\mathfrak g={}&amp;3d^3n+2d^3-8d^2n^2-7d^2n\\
+&amp;-2dn^3-6dn^2-4dn+12n^4+24n^3+12n^2.\label{eq:g}
+\end{aligned}</annotation></semantics></math></span> For the general band
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">15\le d\le n</annotation></semantics></math>
+all denominators below are nonzero. Set
+<span class="math-display" id="eq:alphabeta"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>−</mi><mfrac><mrow><mn>8</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝔤</mi></mrow><mrow><msup><mi>d</mi><mn>3</mn></msup><mi>λ</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>α</mi><mo>=</mo><mfrac><mi>𝔣</mi><msup><mi>d</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mi>β</mi><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:alphabeta}
+\beta=-\frac{8(n+1)\mathfrak g}{d^3\lambda},\qquad
+\alpha=\frac{\mathfrak f}{d^2}-\frac\beta4.</annotation></semantics></math><span class="equation-number">(16)</span></span>
+Direct expansion gives
+<span class="math-display" id="eq:Qidentity"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><msub><mi>T</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>β</mi><msub><mi>T</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Q</mi><mn>4</mn></msub><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><msub><mi>Q</mi><mn>6</mn></msub><msup><mi>x</mi><mn>6</mn></msup><mo>+</mo><msub><mi>Q</mi><mn>8</mn></msub><msup><mi>x</mi><mn>8</mn></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\label{eq:Qidentity}
+\boxed{P(x)+\alpha T_1(x)+\beta T_3(x)
+=Q_4x^4+Q_6x^6+Q_8x^8.}</annotation></semantics></math><span class="equation-number">(17)</span></span> In particular,
+the constant and quadratic coefficients vanish. To avoid long
+unstructured expressions, the rational functions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>j</mi></msub><annotation encoding="application/x-tex">Q_j</annotation></semantics></math>
+are specified completely by the finite coefficient formula
+<span class="math-display" id="eq:Qcoefficients"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mi>j</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>α</mi><msub><mi>T</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>β</mi><msub><mi>T</mi><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>j</mi><mo>=</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\label{eq:Qcoefficients}
+Q_j=[x^j]\bigl(P(x)+\alpha T_1(x)+\beta T_3(x)\bigr),
+\qquad j=4,6,8,</annotation></semantics></math><span class="equation-number">(18)</span></span> using the explicit
+polynomials above. The accompanying certificate stores their full
+cleared-denominator expansions.</p>
+<h2 id="uniform-positivity-on-15le-dle-n">4  Uniform positivity on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">15\le d\le n</annotation></semantics></math></h2>
+<p>Write
+<span class="math-display" id="eq:bulk-shift"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>15</mn><mo>+</mo><mi>a</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>n</mi><mo>=</mo><mn>15</mn><mo>+</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>,</mo><mi>b</mi><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:bulk-shift}
+d=15+a,\qquad n=15+a+b,\qquad a,b\ge0.</annotation></semantics></math><span class="equation-number">(19)</span></span>
+Use the common denominator
+<span class="math-display" id="eq:denominator"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mo>=</mo><mn>2</mn><msup><mi>d</mi><mn>3</mn></msup><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:denominator}
+\Omega=2d^3\lambda.</annotation></semantics></math><span class="equation-number">(20)</span></span> It is positive: for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>d</mi><mo>≥</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">n\ge d\ge15</annotation></semantics></math>,
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≥</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><msup><mi>d</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>d</mi><mo>−</mo><mn>4</mn><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\lambda\ge2(d+1)(d-2)-d^2=d^2-2d-4&gt;0.</annotation></semantics></math></span>
+A short coefficient-table proof of the required signs is available.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>n</mi><mo>−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">b=n-d</annotation></semantics></math>
+and define
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒜</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>6</mn></munderover><msub><mi>A</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>b</mi><mi>j</mi></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>ℬ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mn>7</mn></munderover><msub><mi>B</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>b</mi><mi>j</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal A(b,d)=\sum_{j=0}^6 A_j(d)b^j,\qquad
+\mathcal B(b,d)=\sum_{j=0}^7 B_j(d)b^j.</annotation></semantics></math></span>
+For a coefficient list
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[c_0,\ldots,c_s]</annotation></semantics></math>,
+the table notation means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><msup><mi>d</mi><mi>s</mi></msup><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><msup><mi>d</mi><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">c_0d^s+c_1d^{s-1}+\cdots+c_s</annotation></semantics></math>.
+The entries below specify a positive prefactor times that
+polynomial.</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></th>
+<th style="text-align: right;">Prefactor in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>j</mi></msub><annotation encoding="application/x-tex">A_j</annotation></semantics></math></th>
+<th style="text-align: left;">Descending coefficient list</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>48</mn><annotation encoding="application/x-tex">48</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>7</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2,-7,2]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>48</mn><mo>,</mo><mi>−</mi><mn>183</mn><mo>,</mo><mi>−</mi><mn>74</mn><mo>,</mo><mn>48</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[48,-183,-74,48]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>156</mn><mo>,</mo><mi>−</mi><mn>705</mn><mo>,</mo><mi>−</mi><mn>830</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>144</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[156,-705,-830,100,144]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>264</mn><mo>,</mo><mi>−</mi><mn>1479</mn><mo>,</mo><mi>−</mi><mn>3008</mn><mo>,</mo><mi>−</mi><mn>676</mn><mo>,</mo><mn>696</mn><mo>,</mo><mn>192</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[264,-1479,-3008,-676,696,192]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>123</mn><mo>,</mo><mi>−</mi><mn>861</mn><mo>,</mo><mi>−</mi><mn>2548</mn><mo>,</mo><mi>−</mi><mn>1458</mn><mo>,</mo><mn>492</mn><mo>,</mo><mn>448</mn><mo>,</mo><mn>48</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[123,-861,-2548,-1458,492,448,48]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>60</mn><mo>,</mo><mi>−</mi><mn>519</mn><mo>,</mo><mi>−</mi><mn>2041</mn><mo>,</mo><mi>−</mi><mn>1930</mn><mo>,</mo><mn>24</mn><mo>,</mo><mn>640</mn><mo>,</mo><mn>160</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[60,-519,-2041,-1930,24,640,160]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d^2(d+1)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>69</mn><mo>,</mo><mi>−</mi><mn>242</mn><mo>,</mo><mi>−</mi><mn>176</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>64</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[6,-69,-242,-176,64,64]</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></th>
+<th style="text-align: right;">Prefactor in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>j</mi></msub><annotation encoding="application/x-tex">B_j</annotation></semantics></math></th>
+<th style="text-align: left;">Descending coefficient list</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>48</mn><annotation encoding="application/x-tex">48</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>59</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[59,3]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>415</mn><mo>,</mo><mn>168</mn><mo>,</mo><mi>−</mi><mn>78</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[415,168,-78]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>1441</mn><mo>,</mo><mn>1291</mn><mo>,</mo><mi>−</mi><mn>380</mn><mo>,</mo><mi>−</mi><mn>300</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1441,1291,-380,-300]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>1373</mn><mo>,</mo><mn>2023</mn><mo>,</mo><mi>−</mi><mn>125</mn><mo>,</mo><mi>−</mi><mn>904</mn><mo>,</mo><mi>−</mi><mn>204</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[1373,2023,-125,-904,-204]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>730</mn><mo>,</mo><mn>1545</mn><mo>,</mo><mn>318</mn><mo>,</mo><mi>−</mi><mn>943</mn><mo>,</mo><mi>−</mi><mn>504</mn><mo>,</mo><mi>−</mi><mn>48</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[730,1545,318,-943,-504,-48]</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>406</mn><mo>,</mo><mn>1141</mn><mo>,</mo><mn>575</mn><mo>,</mo><mi>−</mi><mn>790</mn><mo>,</mo><mi>−</mi><mn>778</mn><mo>,</mo><mi>−</mi><mn>160</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[406,1141,575,-790,-778,-160]</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d^2(d+1)</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>46</mn><mo>,</mo><mn>117</mn><mo>,</mo><mn>18</mn><mo>,</mo><mi>−</mi><mn>126</mn><mo>,</mo><mi>−</mi><mn>64</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[46,117,18,-126,-64]</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<p>Finally, put
+<span class="math-display aligned"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>𝒢</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><mn>12</mn><msup><mi>b</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>23</mn><mi>d</mi><mo>+</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>b</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>29</mn><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><mn>33</mn><mi>d</mi><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>b</mi><mn>2</mn></msup></mtd><mtd class="equation-number" columnalign="right"><mtext>(21)</mtext></mtd></mtr><mtr id="eq:compact-G"><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mi>+</mi><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>29</mn><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><mn>53</mn><mi>d</mi><mo>+</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>b</mi><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>d</mi><mo>+</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd><mtd class="equation-number" columnalign="right"><mtext>(22)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\mathcal G(b,d)={}&amp;12b^4+2(23d+12)b^3+2(29d^2+33d+6)b^2\\
+&amp;+d(29d^2+53d+20)b+d^2(d+1)(5d+8).\label{eq:compact-G}
+\end{aligned}</annotation></semantics></math></span> Direct polynomial
+comparison with <a href="#eq:Qcoefficients" data-reference-type="eqref" data-reference="eq:Qcoefficients">(18)</a> gives
+<span class="math-display aligned"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>Q</mi><mn>4</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝒜</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>d</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>Ω</mi></mfrac><mo>,</mo></mtd><mtd class="equation-number" columnalign="right"><mtext>(23)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>Q</mi><mn>6</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>8</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>ℬ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>d</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>Ω</mi></mfrac><mo>,</mo></mtd><mtd class="equation-number" columnalign="right"><mtext>(24)</mtext></mtd></mtr><mtr id="eq:compact-Q"><mtd columnalign="right" style="text-align: right"><msub><mi>Q</mi><mn>8</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>48</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝒢</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>d</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>Ω</mi></mfrac><mi>.</mi></mtd><mtd class="equation-number" columnalign="right"><mtext>(25)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+Q_4&amp;=\frac{(n+1)(2n+2-d)\mathcal A(n-d,d)}{\Omega},\\
+Q_6&amp;=\frac{8(n+1)\mathcal B(n-d,d)}{\Omega},\\
+Q_8&amp;=\frac{48(n+1)(2n+1)\mathcal G(n-d,d)}{\Omega}.
+\label{eq:compact-Q}
+\end{aligned}</annotation></semantics></math></span></p>
+<p>Here is an elementary sign check for each table entry. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><msup><mi>d</mi><mi>s</mi></msup><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>c</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">p(d)=c_0d^s+\cdots+c_s</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\ge D&gt;0</annotation></semantics></math>,
+then
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>d</mi><mi>s</mi></msup></mfrac><mo>≥</mo><msub><mi>c</mi><mn>0</mn></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><mspace width="0.167em"></mspace><msub><mi>c</mi><mi>i</mi></msub><mo>&lt;</mo><mn>0</mn></mrow></munder><mfrac><msub><mi>c</mi><mi>i</mi></msub><msup><mi>D</mi><mi>i</mi></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{p(d)}{d^s}\ge c_0+\sum_{i:\,c_i&lt;0}\frac{c_i}{D^i}.</annotation></semantics></math></span>
+For the seven rows of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+table, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">D=15</annotation></semantics></math>
+and rows in descending order, these lower bounds are
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>23</mn><mn>15</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>7981</mn><mn>225</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>4739</mn><mn>45</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>512429</mn><mn>3375</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>60574</mn><mn>1125</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>10636</mn><mn>675</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>919</mn><mn>3375</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{23}{15},\quad\frac{7981}{225},\quad\frac{4739}{45},\quad
+\frac{512429}{3375},\quad\frac{60574}{1125},\quad
+\frac{10636}{675},\quad\frac{919}{3375}.</annotation></semantics></math></span>
+They are all positive. For the eight rows of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+table, using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">D=2</annotation></semantics></math>,
+the corresponding positive bounds are
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>59</mn><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>791</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>2617</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mn>1216</mn><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>4633</mn><mn>8</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>2029</mn><mn>8</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>105</mn><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">1,\quad59,\quad\frac{791}{2},\quad\frac{2617}{2},\quad1216,
+\quad\frac{4633}{8},\quad\frac{2029}{8},\quad\frac{105}{4}.</annotation></semantics></math></span>
+Thus every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_j(d)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B_j(d)</annotation></semantics></math>
+is positive when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">d\ge15</annotation></semantics></math>.
+Every coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒢</mi><annotation encoding="application/x-tex">\mathcal G</annotation></semantics></math>
+is visibly positive for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d&gt;0</annotation></semantics></math>.
+Equation <a href="#eq:compact-Q" data-reference-type="eqref" data-reference="eq:compact-Q">(25)</a> therefore proves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>4</mn></msub><mo>,</mo><msub><mi>Q</mi><mn>6</mn></msub><mo>,</mo><msub><mi>Q</mi><mn>8</mn></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q_4,Q_6,Q_8&gt;0</annotation></semantics></math>
+throughout
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">15\le d\le n</annotation></semantics></math>
+using only the displayed finite coefficient tables and rational
+inequalities.</p>
+<p>As a separate exact check, let
+<span class="math-display" id="eq:bulk-polynomials"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mi>Ω</mi><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>d</mi><mo>=</mo><mn>15</mn><mo>+</mo><mi>a</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>n</mi><mo>=</mo><mn>15</mn><mo>+</mo><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>H</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mi>Ω</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>d</mi><mo>=</mo><mn>15</mn><mo>+</mo><mi>a</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>n</mi><mo>=</mo><mn>15</mn><mo>+</mo><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:bulk-polynomials}
+H_j(a,b)=\left.\Omega Q_j\right|_{d=15+a,\ n=15+a+b},
+\qquad
+H_0(a,b)=\left.\Omega\right|_{d=15+a,\ n=15+a+b}.</annotation></semantics></math><span class="equation-number">(26)</span></span>
+All four expressions are polynomials with integer coefficients.
+Expanding the explicit definitions gives the following exact
+certificate:</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Polynomial</th>
+<th style="text-align: right;">Nonzero monomials</th>
+<th style="text-align: right;">Total degree</th>
+<th style="text-align: right;">Least coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>4</mn></msub><annotation encoding="application/x-tex">H_4</annotation></semantics></math></td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>6</mn></msub><annotation encoding="application/x-tex">H_6</annotation></semantics></math></td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">368</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>8</mn></msub><annotation encoding="application/x-tex">H_8</annotation></semantics></math></td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">480</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<p>Every nonzero coefficient in these four polynomials is strictly
+positive, including their constant coefficients. This is a finite
+polynomial check: the polynomials are defined by <a href="#eq:P" data-reference-type="eqref" data-reference="eq:P">(6)</a>–<a href="#eq:bulk-polynomials" data-reference-type="eqref" data-reference="eq:bulk-polynomials">(26)</a>, and
+every coefficient is supplied in the accompanying JSON certificate. The
+verification script reconstructs the polynomials from those definitions
+and checks every coefficient over the integers, not by sampling
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>.
+Consequently,
+<span class="math-display" id="eq:Qpositive"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>4</mn></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mn>6</mn></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mn>8</mn></msub><mo>&gt;</mo><mn>0</mn><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:Qpositive}
+Q_4&gt;0,\qquad Q_6&gt;0,\qquad Q_8&gt;0
+\qquad(15\le d\le n).</annotation></semantics></math><span class="equation-number">(27)</span></span> Summing <a href="#eq:Qidentity" data-reference-type="eqref" data-reference="eq:Qidentity">(17)</a> and using <a href="#eq:zero-flux" data-reference-type="eqref" data-reference="eq:zero-flux">(10)</a> proves the exact
+nonnegative-sum formula
+<span class="math-display" id="eq:positive-sum"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><msup><mi>n</mi><mn>3</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>6</mn></msup></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="-0.167em"></mspace><mn>3</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="-0.167em"></mspace><mn>3</mn></mrow></msup><msubsup><mi>x</mi><mi>k</mi><mn>4</mn></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mn>4</mn></msub><mo>+</mo><msub><mi>Q</mi><mn>6</mn></msub><msubsup><mi>x</mi><mi>k</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>Q</mi><mn>8</mn></msub><msubsup><mi>x</mi><mi>k</mi><mn>4</mn></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\label{eq:positive-sum}
+\boxed{
+c_{n,d}=\frac1{n^3(n+1)^6}
+\sum_{k=0}^d\binom{n+1}{k}^{\!3}\binom{n+1}{d-k}^{\!3}
+x_k^4\bigl(Q_4+Q_6x_k^2+Q_8x_k^4\bigr).}</annotation></semantics></math><span class="equation-number">(28)</span></span>
+Every summand is nonnegative. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>
+summand is positive because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mi>−</mi><mi>d</mi><mi>/</mi><mn>2</mn><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_0=-d/2\ne0</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_{n,d}&gt;0</annotation></semantics></math>
+throughout this whole band.</p>
+<h2 id="the-fourteen-remaining-degrees">5  The fourteen remaining
+degrees</h2>
+<p>For each fixed integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">1\le d\le14</annotation></semantics></math>,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>d</mi></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_d=\max(9,d)</annotation></semantics></math>.
+Use the falling factorial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><munder><mi>k</mi><mo accent="true">_</mo></munder></msub><mo>=</mo><msubsup><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y_{\underline{k}}=\prod_{j=0}^{k-1}(y-j)</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><munder><mn>0</mn><mo accent="true">_</mo></munder></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y_{\underline{0}}=1</annotation></semantics></math>,
+and define the integer polynomial
+<span class="math-display aligned"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>U</mi><mrow><mi>d</mi><mo>,</mo><mi>k</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>d</mi></msub><mo>+</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><munder><mi>k</mi><mo accent="true">_</mo></munder></msub><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>d</mi></msub><mo>+</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><munder><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow><mo accent="true">_</mo></munder></msub><mo>,</mo></mtd><mtd class="equation-number" columnalign="right"><mtext>(29)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>V</mi><mrow><mi>d</mi><mo>,</mo><mi>k</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>d</mi></msub><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><munder><mi>k</mi><mo accent="true">_</mo></munder></msub><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>d</mi></msub><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><munder><mrow><mi>d</mi><mo>−</mo><mi>k</mi></mrow><mo accent="true">_</mo></munder></msub><mo>,</mo></mtd><mtd class="equation-number" columnalign="right"><mtext>(30)</mtext></mtd></mtr><mtr id="eq:low-polynomial"><mtd columnalign="right" style="text-align: right"><msub><mi>K</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>d</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="-0.167em"></mspace><mn>3</mn></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mrow><mi>d</mi><mo>,</mo><mi>k</mi></mrow></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>−</mo><msub><mi>V</mi><mrow><mi>d</mi><mo>,</mo><mi>k</mi></mrow></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mtd><mtd class="equation-number" columnalign="right"><mtext>(31)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+U_{d,k}(t)&amp;=(h_d+t-1)_{\underline{k}}(h_d+t+1)_{\underline{d-k}},\\
+V_{d,k}(t)&amp;=(h_d+t)_{\underline{k}}(h_d+t)_{\underline{d-k}},\\
+K_d(t)&amp;=\sum_{k=0}^d\binom dk^{\!3}
+\bigl(U_{d,k}(t)^3-V_{d,k}(t)^3\bigr).\label{eq:low-polynomial}
+\end{aligned}</annotation></semantics></math></span> For every integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>,
+the coefficient convolution gives the exact identity
+<span class="math-display" id="eq:low-identity"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msub><mi>c</mi><mrow><msub><mi>h</mi><mi>d</mi></msub><mo>+</mo><mi>t</mi><mo>,</mo><mi>d</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:low-identity}
+K_d(t)=(d!)^3c_{h_d+t,d}.</annotation></semantics></math><span class="equation-number">(32)</span></span> Expanding <a href="#eq:low-polynomial" data-reference-type="eqref" data-reference="eq:low-polynomial">(31)</a>, every
+coefficient of every one of these fourteen polynomials is strictly
+positive:</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>d</mi></msub><annotation encoding="application/x-tex">h_d</annotation></semantics></math></th>
+<th style="text-align: right;">Degree</th>
+<th style="text-align: right;">Number of coefficients</th>
+<th style="text-align: right;">Least coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">372</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">2460</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">16272</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">111552</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">779784</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">5539644</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">39850500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">289605360</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">2122400160</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">15664290720</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">116305869120</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<p>These are 301 positive integer coefficients in total. The finite
+verification can be performed using only integer addition and
+multiplication: represent a polynomial by its list of coefficients;
+construct each falling factorial by multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>h</mi><mi>d</mi></msub><mo>−</mo><mi>j</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[h_d-j,1]</annotation></semantics></math>
+(with the appropriate shift); cube products by convolution; then add the
+signed summands of <a href="#eq:low-polynomial" data-reference-type="eqref" data-reference="eq:low-polynomial">(31)</a>. The supplied
+standard-library script <code>franel_low_degree_independent.py</code>
+implements exactly this procedure. It uses neither
+symbolic-computer-algebra sign tests nor floating-point arithmetic. The
+full coefficient vectors are also available in the finite-certificate
+data; their rationally normalized versions in the main verifier differ
+only by a positive constant from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>d</mi></msub><annotation encoding="application/x-tex">K_d</annotation></semantics></math>.</p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>,
+positivity of these coefficient vectors proves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_{n,d}&gt;0</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n\ge\max(9,d)</annotation></semantics></math>,
+simultaneously covering every remaining admissible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">d\le14</annotation></semantics></math>.
+This checks infinitely many values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+by a finite exact polynomial argument; it is not a
+finite-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+numerical test.</p>
+<h2 id="completion-and-sharpness">6  Completion and sharpness</h2>
+<p>The preceding two sections cover every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1\le d\le n</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n\ge9</annotation></semantics></math>.
+Reciprocity <a href="#eq:reciprocity" data-reference-type="eqref" data-reference="eq:reciprocity">(2)</a> supplies the
+remaining internal degrees. The constant and
+degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>
+coefficients vanish, and the higher coefficients vanish by the degree
+bound. Thus all assertions of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a> follow.</p>
+<p>The first three coefficient formulas, obtained directly from <a href="#eq:definition" data-reference-type="eqref" data-reference="eq:definition">(1)</a>, are
+<span class="math-display aligned"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mn>1</mn></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>6</mn><mi>n</mi><mo>,</mo></mtd><mtd class="equation-number" columnalign="right"><mtext>(33)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mn>2</mn></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>3</mn><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mi>n</mi><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>4</mn></mfrac><mo>,</mo></mtd><mtd class="equation-number" columnalign="right"><mtext>(34)</mtext></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mn>3</mn></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mi>n</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>n</mi><mo>−</mo><mn>24</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>6</mn></mfrac><mi>.</mi></mtd><mtd class="equation-number" columnalign="right"><mtext>(35)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+c_{n,1}&amp;=6n,\\
+c_{n,2}&amp;=\frac{3n(n-1)(n^2-9n+6)}4,\\
+c_{n,3}&amp;=\frac{n(n-1)^3(2n^3+n^2+20n-24)}6.
+\end{aligned}</annotation></semantics></math></span> In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mn>8</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mi>−</mi><mn>84</mn></mrow><annotation encoding="application/x-tex">c_{8,2}=-84</annotation></semantics></math>,
+so the conclusion cannot be extended to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">n=8</annotation></semantics></math>.
+Also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>6</mn><mi>n</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_{n,2n-1}=c_{n,1}=6n&gt;0</annotation></semantics></math>
+while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mn>2</mn><mi>n</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_{n,2n}=0</annotation></semantics></math>,
+confirming that the actual degree of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>n</mi></msub><annotation encoding="application/x-tex">D_n</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2n-1</annotation></semantics></math>,
+despite its padded reciprocity exponent being
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>.</p>
+<h2 id="sec:formalization">7  Formalization and reproducibility</h2>
+<h3 id="the-formal-statement">7.1  The formal statement</h3>
+<p>The accompanying Lean development defines
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>n</mi></msub><annotation encoding="application/x-tex">F_n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>n</mi></msub><annotation encoding="application/x-tex">D_n</annotation></semantics></math>
+in <code>Polynomial</code>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℤ</mi><annotation encoding="application/x-tex">\mathbb Z</annotation></semantics></math>,
+using <code>Nat.choose</code> for the binomial coefficients. It defines
+<code>Franel.c n d</code> as the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>th
+coefficient of this same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>n</mi></msub><annotation encoding="application/x-tex">D_n</annotation></semantics></math>.
+Thus the formal statements refer to the original integer coefficient
+polynomial. The principal declaration
+<code>Franel.franel_q_log_convex</code> proves
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>n</mi><mo>≥</mo><mn>9</mn><mspace width="0.222em"></mspace><mo>⇒</mo><mspace width="0.222em"></mspace><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\forall n,d\in\mathbb N,\qquad n\ge9\ \Longrightarrow\ c_{n,d}\ge0.</annotation></semantics></math></span>
+There is no upper bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+in this theorem and no hypothesis asserting that a certificate or a
+supplementary mathematical conjecture is correct. The declaration
+<code>Franel.franel_coeff_pos</code> proves the strict positivity
+assertion of Theorem <a href="#thm:main" data-reference-type="ref" data-reference="thm:main">1</a>. The following table identifies the
+principal correspondence between the paper and the code; all listed
+declarations are in the <code>Franel</code> namespace.</p>
+<div class="center">
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mathematical assertion</th>
+<th style="text-align: left;">Lean declaration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Coefficient convolution</td>
+<td style="text-align: left;"><code>c_convolution</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Symmetric kernel, <a href="#eq:coefficient-kernel" data-reference-type="eqref" data-reference="eq:coefficient-kernel">(4)</a></td>
+<td style="text-align: left;"><code>kernel_sum</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Finite zero sums, <a href="#eq:zero-flux" data-reference-type="eqref" data-reference="eq:zero-flux">(10)</a></td>
+<td style="text-align: left;"><code>telescope_sum</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Shifted denominator and kernel
+certificates</td>
+<td style="text-align: left;"><code>denominator_shift</code>,
+<code>cleared_kernel</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weighted nonnegative sum</td>
+<td style="text-align: left;"><code>positive_kernel_sum</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">General band
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">15\le d\le n</annotation></semantics></math></td>
+<td style="text-align: left;"><code>bulk_pos</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Falling factorial identity, <a href="#eq:low-identity" data-reference-type="eqref" data-reference="eq:low-identity">(32)</a></td>
+<td style="text-align: left;"><code>Low.value_K</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Low degree normalization and
+positivity</td>
+<td style="text-align: left;"><code>low_json_identity</code>,
+<code>low_pos</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Padded coefficient symmetry, <a href="#eq:reciprocity" data-reference-type="eqref" data-reference="eq:reciprocity">(2)</a></td>
+<td style="text-align: left;"><code>c_symmetric</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Constant, top, and higher
+coefficients</td>
+<td style="text-align: left;"><code>c_zero</code>, <code>c_top</code>,
+<code>c_above</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sharpness:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mn>8</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mi>−</mi><mn>84</mn></mrow><annotation encoding="application/x-tex">c_{8,2}=-84</annotation></semantics></math></td>
+<td style="text-align: left;"><code>c_eight_two</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">All degrees and internal strictness</td>
+<td style="text-align: left;"><code>franel_q_log_convex</code>,
+<code>franel_coeff_pos</code></td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<p>The statement that the actual degree is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2n-1</annotation></semantics></math>
+follows from the formalized zero and strict positivity assertions. It is
+not provided as a separate named degree theorem in the current code.</p>
+<h3 id="how-the-finite-certificates-are-checked">7.2  How the finite
+certificates are checked</h3>
+<p>For the general band, the formal proof uses the shifted polynomials
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>,</mo><msub><mi>H</mi><mn>4</mn></msub><mo>,</mo><msub><mi>H</mi><mn>6</mn></msub><mo>,</mo><msub><mi>H</mi><mn>8</mn></msub></mrow><annotation encoding="application/x-tex">H_0,H_4,H_6,H_8</annotation></semantics></math>
+from <a href="#eq:bulk-polynomials" data-reference-type="eqref" data-reference="eq:bulk-polynomials">(26)</a>. It
+checks both their positivity and their exact equality to the polynomials
+obtained from the original kernel. In particular, after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>15</mn><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">d=15+a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>15</mn><mo>+</mo><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">n=15+a+b</annotation></semantics></math>,
+it verifies the denominator identity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>=</mo><mi>Ω</mi></mrow><annotation encoding="application/x-tex">H_0=\Omega</annotation></semantics></math>
+and the denominator-cleared form of <a href="#eq:Qidentity" data-reference-type="eqref" data-reference="eq:Qidentity">(17)</a>. The identities
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mi>α</mi><mo>=</mo><mn>2</mn><mi>d</mi><mi>λ</mi><mi>𝔣</mi><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝔤</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>Ω</mi><mi>β</mi><mo>=</mo><mi>−</mi><mn>16</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝔤</mi></mrow><annotation encoding="application/x-tex">\Omega\alpha=2d\lambda\mathfrak f+4(n+1)\mathfrak g,
+\qquad
+\Omega\beta=-16(n+1)\mathfrak g</annotation></semantics></math></span> allow
+the kernel equality to be checked by polynomial normalization, without
+variable denominators. The finite zero sums then give
+<span class="math-display" id="eq:formal-positive-sum"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>Ω</mi><mspace width="0.167em"></mspace><msub><mi>c</mi><mrow><mi>n</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover><msub><mi>z</mi><mi>k</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>x</mi><mi>k</mi><mn>4</mn></msubsup><mo>+</mo><msub><mi>H</mi><mn>6</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>x</mi><mi>k</mi><mn>6</mn></msubsup><mo>+</mo><msub><mi>H</mi><mn>8</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>x</mi><mi>k</mi><mn>8</mn></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\label{eq:formal-positive-sum}
+C\Omega\,c_{n,d}
+=\sum_{k=0}^d z_k
+ \bigl(H_4(a,b)x_k^4+H_6(a,b)x_k^6+H_8(a,b)x_k^8\bigr).</annotation></semantics></math><span class="equation-number">(36)</span></span>
+The formal proof establishes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>Ω</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C\Omega&gt;0</annotation></semantics></math>,
+nonnegativity of every summand, and positivity of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>
+summand, including the boundary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">d=n</annotation></semantics></math>.</p>
+<p>For the fourteen low degrees, the JSON certificate stores a positive
+integer denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>d</mi></msub><annotation encoding="application/x-tex">m_d</annotation></semantics></math>
+and an integer coefficient polynomial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>d</mi></msub><annotation encoding="application/x-tex">L_d</annotation></semantics></math>.
+These are normalized so that
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>m</mi><mi>d</mi></msub><msub><mi>c</mi><mrow><msub><mi>h</mi><mi>d</mi></msub><mo>+</mo><mi>t</mi><mo>,</mo><mi>d</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L_d(t)=m_d c_{h_d+t,d}.</annotation></semantics></math></span>
+The formal code constructs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>d</mi></msub><annotation encoding="application/x-tex">K_d</annotation></semantics></math>
+directly from the falling factorials and checks the coefficient identity
+<span class="math-display unnumbered"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>d</mi></msub><msub><mi>K</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><msub><mi>L</mi><mi>d</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">m_dK_d(t)=(d!)^3L_d(t).</annotation></semantics></math></span>
+For this identity check, the normalized coefficient list is padded by
+two terminal zeros to match the cancellation of the highest powers in
+the untrimmed expression for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>d</mi></msub><annotation encoding="application/x-tex">K_d</annotation></semantics></math>.
+The equalities and the coefficient signs are checked using
+<code>decide +kernel</code>; evaluation of the coefficient lists is
+separately proved to respect addition, multiplication, and the falling
+factorial construction. Hence this calculation establishes the result
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math>,
+rather than for a finite selection of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<p>The Python programs generate or independently check certificate data.
+Their success messages are not assumptions in the Lean proof. The final
+Lean build checks explicit data and their connection to the original
+coefficient convolution.</p>
+<h3 id="versions-and-verification">7.3  Versions and verification</h3>
+<p>The release fixes Lean 4.36.0 and mathlib commit</p>
+<div class="center">
+<p><code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>.</p>
+</div>
+<p>The remaining dependency commits are recorded in
+<code>lake-manifest.json</code>. From the project root, the primary
+commands are</p>
+<pre><code>lake build
+lake env lean Franel/Audit.lean</code></pre>
+<p>The default build target imports the audit module, which imports the
+main theorems. The audit also applies the nonnegativity theorem to the
+explicit expression
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mi>F</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msubsup><mi>F</mi><mi>n</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">F_{n-1}F_{n+1}-F_n^2</annotation></semantics></math>,
+without using the abbreviation for its coefficients.</p>
+<p>The development was built on Windows and rebuilt from the same source
+files on Linux. On both systems the principal declarations and their
+dependencies were also exported and accepted by the official Lean kernel
+through <code>leanchecker –from-export</code>, starting from an empty
+kernel environment. The exported theorem set consists of the
+nonnegativity theorem, the strict positivity theorem, coefficient
+symmetry, the three zero-coefficient statements, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mn>8</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mi>−</mi><mn>84</mn></mrow><annotation encoding="application/x-tex">c_{8,2}=-84</annotation></semantics></math>.
+Detailed commands and logs accompany the release.</p>
+<p>For the two principal theorems, <code>#print axioms</code> reports
+exactly</p>
+<div class="center">
+<p><code>[propext, Classical.choice, Quot.sound]</code>.</p>
+</div>
+<p>There are no problem-specific axioms, unfinished proof obligations,
+or native-evaluation axioms in these dependency lists. The export
+recheck uses the official Lean kernel; it is not a claim of checking
+with a separately implemented proof kernel. Formal verification is also
+distinct from bibliographic priority or external expert review.</p>
+<h2 class="unnumbered" id="computational-checks-and-research-process">Computational checks and
+research process</h2>
+<p>In addition to the formalization, the exact Python verifier
+reconstructs the symmetric kernel, the two telescopers, the positive
+bulk polynomials, and the fourteen shifted coefficient polynomials. A
+separate program using only integer polynomial arithmetic verifies the
+low degree certificates. Rational-arithmetic checks compare the
+positive-kernel formula with the original convolution at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mo>,</mo><mn>15</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo>,</mo><mn>15</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>20</mn><mo>,</mo><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>30</mn><mo>,</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>50</mn><mo>,</mo><mn>50</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(n,d)=(15,15),(16,15),(20,16),(30,20),(50,50)</annotation></semantics></math>.
+These examples test implementation consistency; the universal conclusion
+is supplied by the finite algebraic certificates and the formal
+proof.</p>
+<p>This research used an AI-assisted workflow. The author directed the
+problem selection and research process. ChatGPT assisted with the
+mathematical proof, exact certificates, and independent reconstruction
+checks; Codex constructed the Lean formalization. The formal development
+was subjected to source review and machine checking, including the
+separate Linux reproduction described above. The public author name is
+<code>xxxxx119</code>; no institutional affiliation is asserted.</p>
+<p>This version has not undergone external expert peer review. The proof
+establishes the specified assertion of Sun’s conjecture; verification
+alone does not establish literature priority.</p>
+<h2 id="references">References</h2><div class="thebibliography">
+<p id="ref-Sun">[1] Z.-W. Sun, <em>A family of polynomials and related
+congruences and series</em>, arXiv:2505.02767v4 (10 February 2026),
+Conjecture 1.1(i). <a href="https://arxiv.org/abs/2505.02767v4" class="uri">https://arxiv.org/abs/2505.02767v4</a>.</p>
+<p id="ref-MO">[2] Z.-W. Sun, <em>On the polynomials
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><msup><mi>q</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">\sum_{k=0}^n\binom{n+k}{k}^m q^k</annotation></semantics></math></em>,
+MathOverflow question 479301, 21 September 2024; Sun’s comment of that
+date states the eventual
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>-log-convexity
+conjecture for cubic Franel polynomials. <a href="https://mathoverflow.net/questions/479301/" class="uri">https://mathoverflow.net/questions/479301/</a>.</p>
+</div>
+</body>
+</html>

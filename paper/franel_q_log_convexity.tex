@@ -1,0 +1,572 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Coefficient positivity for cubic Franel polynomials},
+  pdfauthor={xxxxx119},
+  pdfsubject={A finite certificate and a Lean formalization},
+  pdfkeywords={Franel polynomials, q-log-convexity, Lean, formal verification}
+}
+\usepackage{microtype}
+\usepackage{booktabs}
+\allowdisplaybreaks
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Coefficient positivity for cubic Franel polynomials\\
+\large A finite certificate and a Lean formalization}
+\author{xxxxx119}
+\date{1 December 2026\\\small Version public-v1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $F_n(q)=\sum_{k=0}^n\binom nk^3q^k$, we give an exact algebraic
+certificate that every internal coefficient of
+$F_{n-1}F_{n+1}-F_n^2$ is positive when $n\ge9$.
+Reciprocity reduces the problem to degrees $1\le d\le n$.
+For $15\le d\le n$, a cubic finite telescoper changes the symmetric
+coefficient kernel into a polynomial $Q_4x^4+Q_6x^6+Q_8x^8$ with positive
+coefficients. The remaining fourteen degrees are certified by positive
+coefficients of explicitly defined shifted integer polynomials.
+All certificate data are finite and exactly reproducible; no extrapolation
+from finitely many values of $n$ is used. The threshold is sharp because
+the degree-$2$ coefficient at $n=8$ is $-84$.
+This proves the first assertion of Sun's Conjecture~1.1(i) concerning
+cubic Franel polynomials. The coefficientwise nonnegativity theorem,
+strict positivity of every internal coefficient, the zero coefficients
+at and beyond the boundary, and the counterexample at $n=8$ have been
+formalized in Lean~4.36.0 with mathlib. The development has been built
+and its exported proofs rechecked on both Windows and Linux.
+\end{abstract}
+
+\section{Statement and scope}
+
+Define
+\begin{equation}\label{eq:definition}
+F_n(q)=\sum_{k=0}^{n}\binom nk^{\!3}q^k,\qquad
+D_n(q)=F_{n-1}(q)F_{n+1}(q)-F_n(q)^2,
+\qquad c_{n,d}=[q^d]D_n(q).
+\end{equation}
+Here $F_n$ is defined for $n\ge0$, $D_n$ for $n\ge1$, and
+$c_{n,d}$ for nonnegative integer degrees $d$. We use the convention
+$\binom nk=0$ for $k>n$.
+A polynomial sequence is $q$-log-convex when each adjacent difference
+has nonnegative coefficients. Sun's Conjecture~1.1(i)\cite{Sun},
+first proposed in a comment on MathOverflow\cite{MO}, asserts in its
+first statement that the sequence $(F_n)_{n\ge8}$ is $q$-log-convex.
+Equivalently, $D_n$ has nonnegative coefficients for every $n\ge9$.
+The theorem below proves this statement and determines the strictness
+of every coefficient. The other assertions grouped under
+Conjecture~1.1 are outside the scope of this paper.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge9$,
+\[
+c_{n,d}=0\quad(d=0\text{ or }d\ge2n),
+\qquad c_{n,d}>0\quad(1\le d\le2n-1).
+\]
+Consequently, $D_n$ has actual degree $2n-1$ and has nonnegative integer
+coefficients. The threshold $n\ge9$ is sharp.
+\end{theorem}
+
+Since $q^nF_n(q^{-1})=F_n(q)$, one has the padded reciprocity identity
+\begin{equation}\label{eq:reciprocity}
+q^{2n}D_n(q^{-1})=D_n(q),\qquad
+c_{n,d}=c_{n,2n-d}\quad(0\le d\le2n).
+\end{equation}
+The constant and degree-$2n$ coefficients both vanish, and
+$\deg D_n\le2n$ gives $c_{n,d}=0$ for $d>2n$. It therefore suffices
+to prove $c_{n,d}>0$ for $1\le d\le n$. The exponent $2n$ in
+\eqref{eq:reciprocity} is a specified padding degree; it is not the
+actual degree of $D_n$.
+
+\section{The symmetric coefficient kernel}
+
+Fix $1\le d\le n$ and write
+\begin{equation}\label{eq:weights}
+N=n+1,\quad r=\frac d2,\quad v=N-r,\quad
+x_k=k-r,\quad
+z_k=\binom Nk^{\!3}\binom N{d-k}^{\!3},\quad
+C=n^3(n+1)^6.
+\end{equation}
+All $z_k$ are positive for $0\le k\le d$, and $z_k=z_{d-k}$.
+The elementary adjacent-row identities
+\[
+\binom{n-1}{k}=\binom{n+1}{k}
+\frac{(n+1-k)(n-k)}{n(n+1)},\qquad
+\binom nk=\binom{n+1}{k}\frac{n+1-k}{n+1}
+\]
+remain valid at $k=n$, where the first expression is zero.
+Applying these identities to the coefficient convolution, then symmetrizing
+under $k\leftrightarrow d-k$, gives
+\begin{equation}\label{eq:coefficient-kernel}
+c_{n,d}=\frac1C\sum_{k=0}^d z_kP(x_k),
+\end{equation}
+where
+\begin{align}
+P(x)={}&\frac{(n+1)^3}{2}
+\left((v-x)^3(v-x-1)^3+(v+x)^3(v+x-1)^3\right)\\
+&-n^3(v^2-x^2)^3.\label{eq:P}
+\end{align}
+Thus $P$ is an even polynomial of degree at most six.
+Because $d\le n$, this representation includes every relevant convolution
+term, with no omitted tail or unaccounted truncation boundary.
+
+\section{A finite telescoper}
+
+For the variable $x=k-r$, put
+\begin{equation}\label{eq:AB}
+A(x)=(v-x)^3(r-x)^3,\qquad
+B(x)=(r+x)^3(v+x)^3,
+\end{equation}
+and for $j=1,3$ define
+\begin{equation}\label{eq:T}
+T_j(x)=A(x)(x+\tfrac12)^j-B(x)(x-\tfrac12)^j.
+\end{equation}
+In terms of $k$ these factors are
+\[
+A_k=(n+1-k)^3(d-k)^3,\qquad
+B_k=k^3(n+1-d+k)^3.
+\]
+The binomial ratio supplies the balance identity
+\begin{equation}\label{eq:balance}
+z_kA_k=z_{k+1}B_{k+1}\qquad(0\le k<d).
+\end{equation}
+Since $A_d=B_0=0$, shifting the summation index proves
+\begin{equation}\label{eq:zero-flux}
+\sum_{k=0}^d z_kT_j(x_k)=0\qquad(j=1,3).
+\end{equation}
+These are identities on the full finite interval, including $d=n$.
+
+Define the following explicit polynomials:
+\begin{align}
+\lambda={}&2(n+1)(d-2)-d^2,\label{eq:lambda}\\
+\mathfrak f={}&3d^2n^2+3d^2n+d^2-12dn^3-18dn^2-6dn\\
+&+12n^4+24n^3+12n^2,\label{eq:f}\\
+\mathfrak g={}&3d^3n+2d^3-8d^2n^2-7d^2n\\
+&-2dn^3-6dn^2-4dn+12n^4+24n^3+12n^2.\label{eq:g}
+\end{align}
+For the general band $15\le d\le n$ all denominators below are nonzero.
+Set
+\begin{equation}\label{eq:alphabeta}
+\beta=-\frac{8(n+1)\mathfrak g}{d^3\lambda},\qquad
+\alpha=\frac{\mathfrak f}{d^2}-\frac\beta4.
+\end{equation}
+Direct expansion gives
+\begin{equation}\label{eq:Qidentity}
+\boxed{P(x)+\alpha T_1(x)+\beta T_3(x)
+=Q_4x^4+Q_6x^6+Q_8x^8.}
+\end{equation}
+In particular, the constant and quadratic coefficients vanish.
+To avoid long unstructured expressions, the rational functions $Q_j$ are
+specified completely by the finite coefficient formula
+\begin{equation}\label{eq:Qcoefficients}
+Q_j=[x^j]\bigl(P(x)+\alpha T_1(x)+\beta T_3(x)\bigr),
+\qquad j=4,6,8,
+\end{equation}
+using the explicit polynomials above. The accompanying certificate stores
+their full cleared-denominator expansions.
+
+\section{Uniform positivity on \texorpdfstring{$15\le d\le n$}{15 <= d <= n}}
+
+Write
+\begin{equation}\label{eq:bulk-shift}
+d=15+a,\qquad n=15+a+b,\qquad a,b\ge0.
+\end{equation}
+Use the common denominator
+\begin{equation}\label{eq:denominator}
+\Omega=2d^3\lambda.
+\end{equation}
+It is positive: for $n\ge d\ge15$,
+\[
+\lambda\ge2(d+1)(d-2)-d^2=d^2-2d-4>0.
+\]
+A short coefficient-table proof of the required signs is available.
+Write $b=n-d$ and define
+\[
+\mathcal A(b,d)=\sum_{j=0}^6 A_j(d)b^j,\qquad
+\mathcal B(b,d)=\sum_{j=0}^7 B_j(d)b^j.
+\]
+For a coefficient list $[c_0,\ldots,c_s]$, the table notation means
+$c_0d^s+c_1d^{s-1}+\cdots+c_s$. The entries below specify a positive
+prefactor times that polynomial.
+
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$j$ & Prefactor in $A_j$ & Descending coefficient list\\
+\midrule
+6 & $48$ & $[2,-7,2]$\\
+5 & $8$ & $[48,-183,-74,48]$\\
+4 & $4$ & $[156,-705,-830,100,144]$\\
+3 & $2$ & $[264,-1479,-3008,-676,696,192]$\\
+2 & $2$ & $[123,-861,-2548,-1458,492,448,48]$\\
+1 & $d$ & $[60,-519,-2041,-1930,24,640,160]$\\
+0 & $d^2(d+1)$ & $[6,-69,-242,-176,64,64]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$j$ & Prefactor in $B_j$ & Descending coefficient list\\
+\midrule
+7 & $48$ & $[1]$\\
+6 & $8$ & $[59,3]$\\
+5 & $4$ & $[415,168,-78]$\\
+4 & $2$ & $[1441,1291,-380,-300]$\\
+3 & $2$ & $[1373,2023,-125,-904,-204]$\\
+2 & $2$ & $[730,1545,318,-943,-504,-48]$\\
+1 & $d$ & $[406,1141,575,-790,-778,-160]$\\
+0 & $d^2(d+1)$ & $[46,117,18,-126,-64]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Finally, put
+\begin{align}
+\mathcal G(b,d)={}&12b^4+2(23d+12)b^3+2(29d^2+33d+6)b^2\\
+&+d(29d^2+53d+20)b+d^2(d+1)(5d+8).\label{eq:compact-G}
+\end{align}
+Direct polynomial comparison with \eqref{eq:Qcoefficients} gives
+\begin{align}
+Q_4&=\frac{(n+1)(2n+2-d)\mathcal A(n-d,d)}{\Omega},\\
+Q_6&=\frac{8(n+1)\mathcal B(n-d,d)}{\Omega},\\
+Q_8&=\frac{48(n+1)(2n+1)\mathcal G(n-d,d)}{\Omega}.
+\label{eq:compact-Q}
+\end{align}
+
+Here is an elementary sign check for each table entry. If
+$p(d)=c_0d^s+\cdots+c_s$ and $d\ge D>0$, then
+\[
+\frac{p(d)}{d^s}\ge c_0+\sum_{i:\,c_i<0}\frac{c_i}{D^i}.
+\]
+For the seven rows of the $A$ table, with $D=15$ and rows in descending
+order, these lower bounds are
+\[
+\frac{23}{15},\quad\frac{7981}{225},\quad\frac{4739}{45},\quad
+\frac{512429}{3375},\quad\frac{60574}{1125},\quad
+\frac{10636}{675},\quad\frac{919}{3375}.
+\]
+They are all positive. For the eight rows of the $B$ table, using $D=2$,
+the corresponding positive bounds are
+\[
+1,\quad59,\quad\frac{791}{2},\quad\frac{2617}{2},\quad1216,
+\quad\frac{4633}{8},\quad\frac{2029}{8},\quad\frac{105}{4}.
+\]
+Thus every $A_j(d)$ and $B_j(d)$ is positive when $d\ge15$.
+Every coefficient of $\mathcal G$ is visibly positive for $d>0$.
+Equation~\eqref{eq:compact-Q} therefore proves $Q_4,Q_6,Q_8>0$ throughout
+$15\le d\le n$ using only the displayed finite coefficient tables and
+rational inequalities.
+
+As a separate exact check, let
+\begin{equation}\label{eq:bulk-polynomials}
+H_j(a,b)=\left.\Omega Q_j\right|_{d=15+a,\ n=15+a+b},
+\qquad
+H_0(a,b)=\left.\Omega\right|_{d=15+a,\ n=15+a+b}.
+\end{equation}
+All four expressions are polynomials with integer coefficients.
+Expanding the explicit definitions gives the following exact certificate:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Polynomial & Nonzero monomials & Total degree & Least coefficient\\
+\midrule
+$H_0$ & 11 & 5 & 2\\
+$H_4$ & 63 & 10 & 6\\
+$H_6$ & 45 & 8 & 368\\
+$H_8$ & 28 & 6 & 480\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every nonzero coefficient in these four polynomials is strictly positive,
+including their constant coefficients. This is a finite polynomial check:
+the polynomials are defined by \eqref{eq:P}--\eqref{eq:bulk-polynomials},
+and every coefficient is supplied in the accompanying JSON certificate.
+The verification script reconstructs the polynomials from those definitions
+and checks every coefficient over the integers, not by sampling $a,b$.
+Consequently,
+\begin{equation}\label{eq:Qpositive}
+Q_4>0,\qquad Q_6>0,\qquad Q_8>0
+\qquad(15\le d\le n).
+\end{equation}
+Summing \eqref{eq:Qidentity} and using \eqref{eq:zero-flux} proves the exact
+nonnegative-sum formula
+\begin{equation}\label{eq:positive-sum}
+\boxed{
+c_{n,d}=\frac1{n^3(n+1)^6}
+\sum_{k=0}^d\binom{n+1}{k}^{\!3}\binom{n+1}{d-k}^{\!3}
+x_k^4\bigl(Q_4+Q_6x_k^2+Q_8x_k^4\bigr).}
+\end{equation}
+Every summand is nonnegative. The $k=0$ summand is positive because
+$x_0=-d/2\ne0$. Hence $c_{n,d}>0$ throughout this whole band.
+
+\section{The fourteen remaining degrees}
+
+For each fixed integer $1\le d\le14$, set $h_d=\max(9,d)$.
+Use the falling factorial
+$y_{\underline{k}}=\prod_{j=0}^{k-1}(y-j)$, with
+$y_{\underline{0}}=1$, and define the integer polynomial
+\begin{align}
+U_{d,k}(t)&=(h_d+t-1)_{\underline{k}}(h_d+t+1)_{\underline{d-k}},\\
+V_{d,k}(t)&=(h_d+t)_{\underline{k}}(h_d+t)_{\underline{d-k}},\\
+K_d(t)&=\sum_{k=0}^d\binom dk^{\!3}
+\bigl(U_{d,k}(t)^3-V_{d,k}(t)^3\bigr).\label{eq:low-polynomial}
+\end{align}
+For every integer $t\ge0$, the coefficient convolution gives the exact identity
+\begin{equation}\label{eq:low-identity}
+K_d(t)=(d!)^3c_{h_d+t,d}.
+\end{equation}
+Expanding \eqref{eq:low-polynomial}, every coefficient of every one of
+these fourteen polynomials is strictly positive:
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$d$ & $h_d$ & Degree & Number of coefficients & Least coefficient\\
+\midrule
+1 &9 &1 &2 &6\\
+2 &9 &4 &5 &6\\
+3 &9 &7 &8 &72\\
+4 &9 &10 &11 &372\\
+5 &9 &13 &14 &2460\\
+6 &9 &16 &17 &16272\\
+7 &9 &19 &20 &111552\\
+8 &9 &22 &23 &779784\\
+9 &9 &25 &26 &5539644\\
+10 &10 &28 &29 &39850500\\
+11 &11 &31 &32 &289605360\\
+12 &12 &34 &35 &2122400160\\
+13 &13 &37 &38 &15664290720\\
+14 &14 &40 &41 &116305869120\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are 301 positive integer coefficients in total.
+The finite verification can be performed using only integer addition and
+multiplication: represent a polynomial by its list of coefficients;
+construct each falling factorial by multiplying by $[h_d-j,1]$ (with
+the appropriate shift); cube products by convolution; then add the
+signed summands of \eqref{eq:low-polynomial}.
+The supplied standard-library script
+\texttt{franel\_low\_degree\_independent.py} implements exactly this procedure.
+It uses neither symbolic-computer-algebra sign tests nor floating-point
+arithmetic. The full coefficient vectors are also available in the
+finite-certificate data; their rationally normalized versions in the main
+verifier differ only by a positive constant from $K_d$.
+
+Since $t\ge0$, positivity of these coefficient vectors proves
+$c_{n,d}>0$ for all $n\ge\max(9,d)$, simultaneously covering every
+remaining admissible $d\le14$. This checks infinitely many values of $n$
+by a finite exact polynomial argument; it is not a finite-$n$ numerical test.
+
+\section{Completion and sharpness}
+
+The preceding two sections cover every $1\le d\le n$ for $n\ge9$.
+Reciprocity \eqref{eq:reciprocity} supplies the remaining internal degrees.
+The constant and degree-$2n$ coefficients vanish, and the higher
+coefficients vanish by the degree bound. Thus all assertions of
+Theorem~\ref{thm:main} follow.
+
+The first three coefficient formulas, obtained directly from
+\eqref{eq:definition}, are
+\begin{align}
+c_{n,1}&=6n,\\
+c_{n,2}&=\frac{3n(n-1)(n^2-9n+6)}4,\\
+c_{n,3}&=\frac{n(n-1)^3(2n^3+n^2+20n-24)}6.
+\end{align}
+In particular $c_{8,2}=-84$, so the conclusion cannot be extended to
+$n=8$. Also $c_{n,2n-1}=c_{n,1}=6n>0$ while $c_{n,2n}=0$,
+confirming that the actual degree of $D_n$ is $2n-1$, despite its padded
+reciprocity exponent being $2n$.
+
+\section{Formalization and reproducibility}\label{sec:formalization}
+
+\subsection{The formal statement}
+
+The accompanying Lean development defines $F_n$ and $D_n$ in
+\texttt{Polynomial} $\mathbb Z$, using \texttt{Nat.choose} for the
+binomial coefficients. It defines \texttt{Franel.c n d} as the
+$d$th coefficient of this same $D_n$. Thus the formal statements refer
+to the original integer coefficient polynomial.
+The principal declaration
+\texttt{Franel.franel\_q\_log\_convex} proves
+\[
+\forall n,d\in\mathbb N,\qquad n\ge9\ \Longrightarrow\ c_{n,d}\ge0.
+\]
+There is no upper bound on $d$ in this theorem and no hypothesis asserting
+that a certificate or a supplementary mathematical conjecture is correct.
+The declaration \texttt{Franel.franel\_coeff\_pos} proves the strict
+positivity assertion of Theorem~\ref{thm:main}.
+The following table identifies the principal correspondence between the
+paper and the code; all listed declarations are in the
+\texttt{Franel} namespace.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{70mm}p{90mm}@{}}
+\toprule
+Mathematical assertion & Lean declaration\\
+\midrule
+Coefficient convolution & \texttt{c\_convolution}\\
+Symmetric kernel, \eqref{eq:coefficient-kernel}
+  & \texttt{kernel\_sum}\\
+Finite zero sums, \eqref{eq:zero-flux}
+  & \texttt{telescope\_sum}\\
+Shifted denominator and kernel certificates
+  & \texttt{denominator\_shift}, \texttt{cleared\_kernel}\\
+Weighted nonnegative sum
+  & \texttt{positive\_kernel\_sum}\\
+General band $15\le d\le n$
+  & \texttt{bulk\_pos}\\
+Falling factorial identity, \eqref{eq:low-identity}
+  & \texttt{Low.value\_K}\\
+Low degree normalization and positivity
+  & \texttt{low\_json\_identity}, \texttt{low\_pos}\\
+Padded coefficient symmetry, \eqref{eq:reciprocity}
+  & \texttt{c\_symmetric}\\
+Constant, top, and higher coefficients
+  & \texttt{c\_zero}, \texttt{c\_top}, \texttt{c\_above}\\
+Sharpness: $c_{8,2}=-84$
+  & \texttt{c\_eight\_two}\\
+All degrees and internal strictness
+  & \texttt{franel\_q\_log\_convex}, \texttt{franel\_coeff\_pos}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The statement that the actual degree is $2n-1$ follows from the
+formalized zero and strict positivity assertions. It is not provided
+as a separate named degree theorem in the current code.
+
+\subsection{How the finite certificates are checked}
+
+For the general band, the formal proof uses the shifted polynomials
+$H_0,H_4,H_6,H_8$ from \eqref{eq:bulk-polynomials}.
+It checks both their positivity and their exact equality to the
+polynomials obtained from the original kernel. In particular, after
+$d=15+a$ and $n=15+a+b$, it verifies the denominator identity
+$H_0=\Omega$ and the denominator-cleared form of
+\eqref{eq:Qidentity}. The identities
+\[
+\Omega\alpha=2d\lambda\mathfrak f+4(n+1)\mathfrak g,
+\qquad
+\Omega\beta=-16(n+1)\mathfrak g
+\]
+allow the kernel equality to be checked by polynomial normalization,
+without variable denominators. The finite zero sums then give
+\begin{equation}\label{eq:formal-positive-sum}
+C\Omega\,c_{n,d}
+=\sum_{k=0}^d z_k
+ \bigl(H_4(a,b)x_k^4+H_6(a,b)x_k^6+H_8(a,b)x_k^8\bigr).
+\end{equation}
+The formal proof establishes $C\Omega>0$, nonnegativity of every summand,
+and positivity of the $k=0$ summand, including the boundary $d=n$.
+
+For the fourteen low degrees, the JSON certificate stores a positive
+integer denominator $m_d$ and an integer coefficient polynomial $L_d$.
+These are normalized so that
+\[
+L_d(t)=m_d c_{h_d+t,d}.
+\]
+The formal code constructs $K_d$ directly from the falling factorials
+and checks the coefficient identity
+\[
+m_dK_d(t)=(d!)^3L_d(t).
+\]
+For this identity check, the normalized coefficient list is padded by
+two terminal zeros to match the cancellation of the highest powers in
+the untrimmed expression for $K_d$. The equalities and the coefficient
+signs are checked using
+\texttt{decide +kernel}; evaluation of the coefficient lists is separately
+proved to respect addition, multiplication, and the falling factorial
+construction. Hence this calculation establishes the result for every
+$t\ge0$, rather than for a finite selection of $n$.
+
+The Python programs generate or independently check certificate data.
+Their success messages are not assumptions in the Lean proof. The
+final Lean build checks explicit data and their connection to the
+original coefficient convolution.
+
+\subsection{Versions and verification}
+
+The release fixes Lean~4.36.0 and mathlib commit
+\begin{center}
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+\end{center}
+The remaining dependency commits are recorded in
+\texttt{lake-manifest.json}. From the project root, the primary commands are
+\begin{verbatim}
+lake build
+lake env lean Franel/Audit.lean
+\end{verbatim}
+The default build target imports the audit module, which imports the
+main theorems. The audit also applies the nonnegativity theorem to the
+explicit expression $F_{n-1}F_{n+1}-F_n^2$, without using the abbreviation
+for its coefficients.
+
+The development was built on Windows and rebuilt from the same source
+files on Linux. On both systems the principal declarations and their
+dependencies were also exported and accepted by the official Lean
+kernel through \texttt{leanchecker --from-export}, starting from an
+empty kernel environment. The exported theorem set consists of the
+nonnegativity theorem, the strict positivity theorem, coefficient
+symmetry, the three zero-coefficient statements, and $c_{8,2}=-84$.
+Detailed commands and logs accompany the release.
+
+For the two principal theorems, \texttt{\#print axioms} reports exactly
+\begin{center}
+\texttt{[propext, Classical.choice, Quot.sound]}.
+\end{center}
+There are no problem-specific axioms, unfinished proof obligations,
+or native-evaluation axioms in these dependency lists. The export
+recheck uses the official Lean kernel; it is not a claim of checking
+with a separately implemented proof kernel. Formal verification is
+also distinct from bibliographic priority or external expert review.
+
+\section*{Computational checks and research process}
+
+In addition to the formalization, the exact Python verifier reconstructs
+the symmetric kernel, the two telescopers, the positive bulk polynomials,
+and the fourteen shifted coefficient polynomials. A separate program
+using only integer polynomial arithmetic verifies the low degree
+certificates. Rational-arithmetic checks compare the positive-kernel
+formula with the original convolution at
+$(n,d)=(15,15),(16,15),(20,16),(30,20),(50,50)$.
+These examples test implementation consistency; the universal conclusion
+is supplied by the finite algebraic certificates and the formal proof.
+
+This research used an AI-assisted workflow. The author directed the
+problem selection and research process. ChatGPT assisted with the
+mathematical proof, exact certificates, and independent reconstruction
+checks; Codex constructed the Lean formalization. The formal development
+was subjected to source review and machine checking, including the
+separate Linux reproduction described above. The public author name is
+\texttt{xxxxx119}; no institutional affiliation is asserted.
+
+This version has not undergone external expert peer review.
+The proof establishes the specified assertion of Sun's conjecture;
+verification alone does not establish literature priority.
+
+\begin{thebibliography}{9}
+\bibitem{Sun}
+Z.-W.~Sun,
+\emph{A family of polynomials and related congruences and series},
+arXiv:2505.02767v4 (10 February 2026), Conjecture~1.1(i).
+\url{https://arxiv.org/abs/2505.02767v4}.
+
+\bibitem{MO}
+Z.-W.~Sun,
+\emph{On the polynomials $\sum_{k=0}^n\binom{n+k}{k}^m q^k$},
+MathOverflow question 479301, 21 September 2024; Sun's comment of that
+date states the eventual $q$-log-convexity conjecture for cubic Franel polynomials.
+\url{https://mathoverflow.net/questions/479301/}.
+\end{thebibliography}
+\end{document}

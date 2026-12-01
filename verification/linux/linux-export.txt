@@ -1,0 +1,4 @@
+COMMAND: lake env leanexport Franel.Audit -- Franel.franel_q_log_convex Franel.franel_coeff_pos Franel.c_top Franel.c_zero Franel.c_above Franel.c_symmetric Franel.c_eight_two
+
+EXIT_CODE: 0
+ELAPSED_SECONDS: 7.13

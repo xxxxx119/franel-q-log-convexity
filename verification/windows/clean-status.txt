@@ -1,0 +1,1 @@
+lake build (fresh project directory, pinned dependency cache): exit 0

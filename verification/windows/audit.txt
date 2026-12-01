@@ -1,0 +1,30 @@
+Franel.franel_q_log_convex (n : ℕ) (hn : 9 ≤ n) (d : ℕ) : 0 ≤ c n d
+Franel.franel_coeff_pos (n : ℕ) (hn : 9 ≤ n) (d : ℕ) (hd : 1 ≤ d) (h₂ : d < 2 * n) : 0 < c n d
+Franel.c_symmetric (n d : ℕ) (hn : 1 ≤ n) (hd : d ≤ 2 * n) : c n d = c n (2 * n - d)
+Franel.c_zero (n : ℕ) : c n 0 = 0
+Franel.c_top (n : ℕ) (hn : 1 ≤ n) : c n (2 * n) = 0
+Franel.c_above (n d : ℕ) (hn : 1 ≤ n) (hd : 2 * n < d) : c n d = 0
+Franel.c_eight_two : c 8 2 = -84
+Franel.Low.value_K (h d t : ℕ) (hh : 1 ≤ h) : Low.value (↑t) (Low.K h d) = ↑d.factorial ^ 3 * c (h + t) d
+Franel.low_json_identity (d t : ℕ) (hd : 1 ≤ d) (h14 : d ≤ 14) :
+  Low.value (↑t) (Low.data d).coefficients = (Low.data d).denominator * c ((Low.data d).shift + t) d
+Franel.kernel_sum (n d : ℕ) (hn : 1 ≤ n) (hdn : d ≤ n) :
+  C ↑n * ↑(c n d) = ∑ k ∈ Finset.range (d + 1), z n d k * P (↑n) (↑d) (x d k)
+Franel.telescope_sum (j n d : ℕ) (hdn : d ≤ n) : ∑ k ∈ Finset.range (d + 1), z n d k * T j (↑n) (↑d) (x d k) = 0
+Franel.denominator_shift (a b : ℚ) : Ω (15 + a + b) (15 + a) = H0.eval a b
+Franel.cleared_kernel (a b X : ℚ) :
+  Ω (15 + a + b) (15 + a) * P (15 + a + b) (15 + a) X + Anum (15 + a + b) (15 + a) * T 1 (15 + a + b) (15 + a) X +
+      Bnum (15 + a + b) (15 + a) * T 3 (15 + a + b) (15 + a) X =
+    H4.eval a b * X ^ 4 + H6.eval a b * X ^ 6 + H8.eval a b * X ^ 8
+Franel.positive_kernel_sum (n d : ℕ) (hn : 1 ≤ n) (hdn : d ≤ n) (a b : ℚ) (ha : 15 + a = ↑d) (hb : 15 + a + b = ↑n) :
+  C ↑n * Ω ↑n ↑d * ↑(c n d) =
+    ∑ k ∈ Finset.range (d + 1), z n d k * (H4.eval a b * x d k ^ 4 + H6.eval a b * x d k ^ 6 + H8.eval a b * x d k ^ 8)
+'Franel.franel_q_log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.franel_coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.c_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.c_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.c_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.c_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.c_eight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.low_json_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.positive_kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

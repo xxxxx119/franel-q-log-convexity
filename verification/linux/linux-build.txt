@@ -1,0 +1,48 @@
+COMMAND: lake build
+✔ [2682/2708] Built Franel.Definitions (1.4s)
+✔ [2684/2708] Built Franel.KernelDefs (1.5s)
+✔ [2686/2708] Built Franel.LowArithmetic (1.6s)
+✔ [2688/2708] Built Franel.Symmetry (1.1s)
+✔ [2689/2708] Built Franel.LowBridge (1.2s)
+✔ [2692/2708] Built Franel.Kernel (3.4s)
+✔ [2694/2708] Built Franel.Certificates (16s)
+✔ [2696/2708] Built Franel.Bulk (1.8s)
+✔ [2698/2708] Built Franel.LowCertificates (25s)
+✔ [2700/2708] Built Franel.LowDegrees (1.1s)
+✔ [2702/2708] Built Franel.Main (947ms)
+ℹ [2704/2708] Built Franel.Audit (893ms)
+info: Franel/Audit.lean:7:0: Franel.franel_q_log_convex (n : ℕ) (hn : 9 ≤ n) (d : ℕ) : 0 ≤ c n d
+info: Franel/Audit.lean:8:0: Franel.franel_coeff_pos (n : ℕ) (hn : 9 ≤ n) (d : ℕ) (hd : 1 ≤ d) (h₂ : d < 2 * n) : 0 < c n d
+info: Franel/Audit.lean:9:0: Franel.c_symmetric (n d : ℕ) (hn : 1 ≤ n) (hd : d ≤ 2 * n) : c n d = c n (2 * n - d)
+info: Franel/Audit.lean:10:0: Franel.c_zero (n : ℕ) : c n 0 = 0
+info: Franel/Audit.lean:11:0: Franel.c_top (n : ℕ) (hn : 1 ≤ n) : c n (2 * n) = 0
+info: Franel/Audit.lean:12:0: Franel.c_above (n d : ℕ) (hn : 1 ≤ n) (hd : 2 * n < d) : c n d = 0
+info: Franel/Audit.lean:13:0: Franel.c_eight_two : c 8 2 = -84
+info: Franel/Audit.lean:14:0: Franel.Low.value_K (h d t : ℕ) (hh : 1 ≤ h) : Low.value (↑t) (Low.K h d) = ↑d.factorial ^ 3 * c (h + t) d
+info: Franel/Audit.lean:15:0: Franel.low_json_identity (d t : ℕ) (hd : 1 ≤ d) (h14 : d ≤ 14) :
+  Low.value (↑t) (Low.data d).coefficients = (Low.data d).denominator * c ((Low.data d).shift + t) d
+info: Franel/Audit.lean:16:0: Franel.kernel_sum (n d : ℕ) (hn : 1 ≤ n) (hdn : d ≤ n) :
+  C ↑n * ↑(c n d) = ∑ k ∈ Finset.range (d + 1), z n d k * P (↑n) (↑d) (x d k)
+info: Franel/Audit.lean:17:0: Franel.telescope_sum (j n d : ℕ) (hdn : d ≤ n) : ∑ k ∈ Finset.range (d + 1), z n d k * T j (↑n) (↑d) (x d k) = 0
+info: Franel/Audit.lean:18:0: Franel.denominator_shift (a b : ℚ) : Ω (15 + a + b) (15 + a) = H0.eval a b
+info: Franel/Audit.lean:19:0: Franel.cleared_kernel (a b X : ℚ) :
+  Ω (15 + a + b) (15 + a) * P (15 + a + b) (15 + a) X + Anum (15 + a + b) (15 + a) * T 1 (15 + a + b) (15 + a) X +
+      Bnum (15 + a + b) (15 + a) * T 3 (15 + a + b) (15 + a) X =
+    H4.eval a b * X ^ 4 + H6.eval a b * X ^ 6 + H8.eval a b * X ^ 8
+info: Franel/Audit.lean:20:0: Franel.positive_kernel_sum (n d : ℕ) (hn : 1 ≤ n) (hdn : d ≤ n) (a b : ℚ) (ha : 15 + a = ↑d) (hb : 15 + a + b = ↑n) :
+  C ↑n * Ω ↑n ↑d * ↑(c n d) =
+    ∑ k ∈ Finset.range (d + 1), z n d k * (H4.eval a b * x d k ^ 4 + H6.eval a b * x d k ^ 6 + H8.eval a b * x d k ^ 8)
+info: Franel/Audit.lean:32:0: 'Franel.franel_q_log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Franel/Audit.lean:33:0: 'Franel.franel_coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Franel/Audit.lean:34:0: 'Franel.c_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Franel/Audit.lean:35:0: 'Franel.c_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Franel/Audit.lean:36:0: 'Franel.c_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Franel/Audit.lean:37:0: 'Franel.c_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Franel/Audit.lean:38:0: 'Franel.c_eight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Franel/Audit.lean:39:0: 'Franel.low_json_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Franel/Audit.lean:40:0: 'Franel.positive_kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2706/2708] Built Franel (735ms)
+Build completed successfully (2708 jobs).
+
+EXIT_CODE: 0
+ELAPSED_SECONDS: 33.462
